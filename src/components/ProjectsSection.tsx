@@ -102,70 +102,70 @@ function ProjectListCard({
   const isPrivate = project.visibility === "PRIVATE";
 
   return (
-    <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.68)] p-6 backdrop-blur-xl transition-all hover:border-[rgba(168,85,247,0.48)] hover:shadow-[0_0_32px_rgba(168,85,247,0.14)]">
+    <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[rgba(56,189,248,0.24)] bg-[rgba(10,15,32,0.78)] p-6 backdrop-blur-xl transition-all hover:border-[rgba(168,85,247,0.48)] hover:shadow-[0_0_32px_rgba(168,85,247,0.14)] sm:p-7">
       <div>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-mono text-xs text-[#00E5FF]">
             <Box className="h-4 w-4 shrink-0" />
             <span>{project.code}</span>
-            <span className="text-[rgba(241,245,249,0.25)]">/</span>
-            <span className="text-[#94A3B8]">{project.domain}</span>
+            <span className="text-[rgba(248,250,252,0.28)]">/</span>
+            <span className="text-[#CBD5E1]">{project.domain}</span>
           </div>
 
           {isPrivate ? (
-            <span className="inline-flex items-center gap-1 rounded border border-[rgba(253,230,138,0.35)] bg-[rgba(253,230,138,0.08)] px-2 py-0.5 font-mono text-[10px] text-[#FDE68A]">
+            <span className="inline-flex items-center gap-1 rounded border border-[rgba(253,230,138,0.4)] bg-[rgba(253,230,138,0.1)] px-2.5 py-0.5 font-mono text-xs text-[#FDE68A]">
               <Lock className="h-3 w-3" />
               PRIVATE ENTERPRISE
             </span>
           ) : project.featured ? (
-            <span className="rounded border border-[rgba(0,229,255,0.4)] bg-[rgba(0,229,255,0.12)] px-2 py-0.5 font-mono text-[10px] text-[#00E5FF]">
+            <span className="rounded border border-[rgba(0,229,255,0.4)] bg-[rgba(0,229,255,0.12)] px-2.5 py-0.5 font-mono text-xs text-[#00E5FF]">
               FLAGSHIP
             </span>
           ) : (
-            <span className="rounded border border-[rgba(168,85,247,0.35)] bg-[rgba(168,85,247,0.1)] px-2 py-0.5 font-mono text-[10px] text-[#D8B4FE]">
+            <span className="rounded border border-[rgba(168,85,247,0.4)] bg-[rgba(168,85,247,0.14)] px-2.5 py-0.5 font-mono text-xs text-[#E9D5FF]">
               PUBLIC REPO
             </span>
           )}
         </div>
 
-        <p className="font-mono text-[11px] tracking-wide text-[#A855F7]">
+        <p className="font-mono text-xs tracking-wide text-[#D8B4FE]">
           {project.categoryLabel}
         </p>
 
-        <h3 className="mt-1.5 font-display text-xl font-semibold text-[#F1F5F9] transition-colors group-hover:text-[#00E5FF]">
+        <h3 className="mt-1.5 font-display text-xl font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#00E5FF]">
           {project.title}
         </h3>
 
-        <p className="mt-1 text-xs font-medium text-[#93C5FD]">
+        <p className="mt-1.5 font-sans text-sm font-medium text-[#93C5FD]">
           {project.tagline}
         </p>
 
-        <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+        <p className="mt-3 font-sans text-[15px] leading-[1.6] text-[#CBD5E1]">
           {project.summary}
         </p>
 
-        <div className="mt-5 flex flex-wrap gap-1.5">
+        <div className="mt-5 flex flex-wrap gap-2">
           {project.stack.slice(0, 6).map((tech) => (
             <span
               key={tech}
-              className="rounded border border-[rgba(56,189,248,0.22)] bg-[rgba(59,130,246,0.08)] px-2.5 py-0.5 font-mono text-[11px] text-[#BAE6FD]"
+              className="rounded border border-[rgba(56,189,248,0.26)] bg-[rgba(59,130,246,0.12)] px-2.5 py-1 font-mono text-xs text-[#E0F2FE]"
             >
               {tech}
             </span>
           ))}
           {project.stack.length > 6 && (
-            <span className="rounded border border-[rgba(241,245,249,0.14)] bg-[rgba(241,245,249,0.04)] px-2 py-0.5 font-mono text-[11px] text-[#94A3B8]">
+            <span className="rounded border border-[rgba(248,250,252,0.18)] bg-[rgba(248,250,252,0.06)] px-2.5 py-1 font-mono text-xs text-[#CBD5E1]">
               +{project.stack.length - 6}
             </span>
           )}
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-[rgba(56,189,248,0.14)] pt-4">
+      <div className="mt-6 flex items-center justify-between border-t border-[rgba(56,189,248,0.16)] pt-4">
         <button
           type="button"
           onClick={() => onInspect(project)}
-          className="inline-flex items-center gap-1.5 font-mono text-xs tracking-wider text-[#00E5FF] transition-colors hover:text-[#F1F5F9]"
+          className="inline-flex items-center gap-1.5 font-mono text-xs tracking-wider text-[#00E5FF] transition-colors hover:text-[#F8FAFC]"
         >
           <span>OPEN CASE STUDY</span>
           <ChevronRight className="h-3.5 w-3.5" />
@@ -178,7 +178,7 @@ function ProjectListCard({
               target="_blank"
               rel="noreferrer"
               aria-label={`View ${project.title} source on GitHub`}
-              className="rounded border border-[rgba(56,189,248,0.2)] p-1.5 text-[#94A3B8] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF]"
+              className="rounded border border-[rgba(56,189,248,0.24)] p-1.5 text-[#CBD5E1] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF]"
             >
               <GitBranch className="h-3.5 w-3.5" />
             </a>
@@ -189,7 +189,7 @@ function ProjectListCard({
               target="_blank"
               rel="noreferrer"
               aria-label={`Open ${project.title} live demo`}
-              className="rounded border border-[rgba(56,189,248,0.2)] p-1.5 text-[#94A3B8] transition-colors hover:border-[#A855F7] hover:text-[#A855F7]"
+              className="rounded border border-[rgba(56,189,248,0.24)] p-1.5 text-[#CBD5E1] transition-colors hover:border-[#D8B4FE] hover:text-[#D8B4FE]"
             >
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
@@ -227,14 +227,14 @@ export function ProjectsSection() {
 
   return (
     <section id="modules" className="relative px-4 py-24 sm:px-6">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1160px]">
         {/* Section Header + View Mode Toggle */}
         <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
               02 // INTERCONNECTED.SYSTEMS
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F1F5F9] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
               Selected Engineering Architecture
             </h2>
           </div>
@@ -244,7 +244,7 @@ export function ProjectsSection() {
             <div
               role="group"
               aria-label="Project layout mode"
-              className="inline-flex rounded-lg border border-[rgba(56,189,248,0.24)] bg-[rgba(10,15,32,0.72)] p-1 font-mono text-xs backdrop-blur-md"
+              className="inline-flex rounded-lg border border-[rgba(56,189,248,0.26)] bg-[rgba(10,15,32,0.78)] p-1 font-mono text-xs backdrop-blur-md"
             >
               <button
                 type="button"
@@ -252,7 +252,7 @@ export function ProjectsSection() {
                 className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 transition-all ${
                   viewMode === "GRAPH"
                     ? "bg-[rgba(59,130,246,0.24)] text-[#00E5FF]"
-                    : "text-[#94A3B8] hover:text-[#F1F5F9]"
+                    : "text-[#CBD5E1] hover:text-[#F8FAFC]"
                 }`}
               >
                 <Network className="h-3.5 w-3.5" />
@@ -264,7 +264,7 @@ export function ProjectsSection() {
                 className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 transition-all ${
                   viewMode === "LIST"
                     ? "bg-[rgba(168,85,247,0.24)] text-[#E9D5FF]"
-                    : "text-[#94A3B8] hover:text-[#F1F5F9]"
+                    : "text-[#CBD5E1] hover:text-[#F8FAFC]"
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
@@ -413,10 +413,10 @@ export function ProjectsSection() {
                     <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(168,85,247,0.5)] bg-[rgba(59,130,246,0.16)] text-[#00E5FF]">
                       <Cpu className="h-4 w-4" />
                     </div>
-                    <span className="mt-2 font-mono text-[10px] tracking-widest text-[#00E5FF]">
+                    <span className="mt-2 font-mono text-xs tracking-widest text-[#00E5FF]">
                       OKULLO.CORE
                     </span>
-                    <span className="mt-0.5 font-display text-xs font-semibold text-[#F1F5F9]">
+                    <span className="mt-0.5 font-display text-xs font-semibold text-[#F8FAFC]">
                       SYSTEMS ARCHITECTURE
                     </span>
                   </div>
@@ -441,13 +441,13 @@ export function ProjectsSection() {
                         setDrawerProject(proj);
                       }}
                       style={{ left: leftPct, top: topPct }}
-                      className={`group absolute w-[290px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border p-4 text-left backdrop-blur-xl transition-all duration-200 ${
+                      className={`group absolute w-[305px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border p-5 text-left backdrop-blur-xl transition-all duration-200 ${
                         isSelected
-                          ? "z-20 scale-[1.03] border-[#00E5FF] bg-[rgba(10,15,32,0.92)] shadow-[0_0_36px_rgba(0,229,255,0.22)]"
-                          : "z-10 border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.75)] hover:border-[#A855F7]"
+                          ? "z-20 scale-[1.03] border-[#00E5FF] bg-[rgba(10,15,32,0.94)] shadow-[0_0_36px_rgba(0,229,255,0.22)]"
+                          : "z-10 border-[rgba(56,189,248,0.24)] bg-[rgba(10,15,32,0.82)] hover:border-[#C084FC]"
                       }`}
                     >
-                      <div className="flex items-center justify-between font-mono text-[10px]">
+                      <div className="flex items-center justify-between font-mono text-xs">
                         <span
                           className="inline-flex items-center gap-1.5"
                           style={{ color: pos.accent }}
@@ -464,17 +464,17 @@ export function ProjectsSection() {
                         {proj.visibility === "PRIVATE" ? (
                           <span className="text-[#FDE68A]">PRIVATE</span>
                         ) : (
-                          <span className="text-[#94A3B8]">PUBLIC</span>
+                          <span className="text-[#CBD5E1]">PUBLIC</span>
                         )}
                       </div>
 
-                      <h3 className="mt-2 font-display text-base font-semibold text-[#F1F5F9] group-hover:text-[#00E5FF]">
+                      <h3 className="mt-2 font-display text-base font-semibold text-[#F8FAFC] group-hover:text-[#00E5FF]">
                         {proj.title}
                       </h3>
-                      <p className="mt-1 line-clamp-2 text-xs text-[#94A3B8]">
+                      <p className="mt-1 line-clamp-2 font-sans text-sm leading-snug text-[#CBD5E1]">
                         {proj.tagline}
                       </p>
-                      <div className="mt-2.5 flex items-center justify-between border-t border-[rgba(56,189,248,0.12)] pt-2 font-mono text-[10px] text-[#93C5FD]">
+                      <div className="mt-3 flex items-center justify-between border-t border-[rgba(56,189,248,0.14)] pt-2 font-mono text-xs text-[#93C5FD]">
                         <span className="truncate">{pos.sharedLink}</span>
                         <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#00E5FF]" />
                       </div>
@@ -493,19 +493,19 @@ export function ProjectsSection() {
                     key={proj.id}
                     type="button"
                     onClick={() => setActiveNodeId(proj.id)}
-                    className={`rounded-xl border p-4 text-left backdrop-blur-xl transition-all ${
+                    className={`rounded-xl border p-5 text-left backdrop-blur-xl transition-all ${
                       isSelected
-                        ? "border-[#00E5FF] bg-[rgba(10,15,32,0.88)] shadow-[0_0_24px_rgba(0,229,255,0.16)]"
-                        : "border-[rgba(56,189,248,0.2)] bg-[rgba(10,15,32,0.68)]"
+                        ? "border-[#00E5FF] bg-[rgba(10,15,32,0.9)] shadow-[0_0_24px_rgba(0,229,255,0.16)]"
+                        : "border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.78)]"
                     }`}
                   >
-                    <div className="font-mono text-[10px] text-[#00E5FF]">
+                    <div className="font-mono text-xs text-[#00E5FF]">
                       {`${proj.code} // ${proj.domain}`}
                     </div>
-                    <div className="mt-1 font-display text-base font-semibold text-[#F1F5F9]">
+                    <div className="mt-1 font-display text-base font-semibold text-[#F8FAFC]">
                       {proj.title}
                     </div>
-                    <div className="mt-1 text-xs text-[#94A3B8]">
+                    <div className="mt-1 font-sans text-sm leading-relaxed text-[#CBD5E1]">
                       {proj.tagline}
                     </div>
                   </button>
@@ -514,29 +514,29 @@ export function ProjectsSection() {
             </div>
 
             {/* Live Selected System Inspector Panel */}
-            <div className="rounded-2xl border border-[rgba(56,189,248,0.26)] bg-[rgba(10,15,32,0.74)] p-6 shadow-[0_0_40px_rgba(59,130,246,0.1)] backdrop-blur-xl sm:p-7">
+            <div className="rounded-2xl border border-[rgba(56,189,248,0.28)] bg-[rgba(10,15,32,0.78)] p-6 shadow-[0_0_40px_rgba(59,130,246,0.1)] backdrop-blur-xl sm:p-7">
               <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-                <div className="max-w-3xl">
+                <div className="max-w-2xl">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                     <span className="text-[#00E5FF]">
                       ACTIVE_NODE // {activeProject.code}
                     </span>
-                    <span className="text-[rgba(241,245,249,0.25)]">·</span>
-                    <span className="text-[#A855F7]">
+                    <span className="text-[rgba(248,250,252,0.3)]">·</span>
+                    <span className="text-[#D8B4FE]">
                       {activeProject.categoryLabel}
                     </span>
                   </div>
-                  <h3 className="mt-2 font-display text-2xl font-bold text-[#F1F5F9]">
+                  <h3 className="mt-2 font-display text-2xl font-bold text-[#F8FAFC]">
                     {activeProject.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
+                  <p className="mt-2.5 font-sans text-[15px] leading-[1.6] text-[#CBD5E1] sm:text-base">
                     {activeProject.summary}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {activeProject.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded border border-[rgba(56,189,248,0.22)] bg-[rgba(59,130,246,0.1)] px-2.5 py-0.5 font-mono text-[11px] text-[#BAE6FD]"
+                        className="rounded border border-[rgba(56,189,248,0.26)] bg-[rgba(59,130,246,0.12)] px-2.5 py-1 font-mono text-xs text-[#E0F2FE]"
                       >
                         {tech}
                       </span>
@@ -598,11 +598,11 @@ export function ProjectsSection() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveDomain(domain)}
-                    className={`rounded-lg border px-3 py-1.5 font-mono text-xs tracking-wider transition-all ${
-                      active
-                        ? "border-[#00E5FF] bg-[rgba(0,229,255,0.14)] text-[#00E5FF]"
-                        : "border-[rgba(56,189,248,0.18)] bg-[rgba(10,15,32,0.68)] text-[#94A3B8] hover:border-[rgba(168,85,247,0.4)] hover:text-[#F1F5F9]"
-                    }`}
+                      className={`rounded-lg border px-3 py-1.5 font-mono text-xs tracking-wider transition-all ${
+                        active
+                          ? "border-[#00E5FF] bg-[rgba(0,229,255,0.14)] text-[#00E5FF]"
+                          : "border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.78)] text-[#CBD5E1] hover:border-[rgba(168,85,247,0.45)] hover:text-[#F8FAFC]"
+                      }`}
                   >
                     {domain}
                   </button>
@@ -647,7 +647,7 @@ export function ProjectsSection() {
                   type="button"
                   onClick={() => setDrawerProject(null)}
                   aria-label="Close case study drawer"
-                  className="rounded-lg border border-[rgba(56,189,248,0.22)] p-1.5 text-[#94A3B8] transition-colors hover:border-[#00E5FF] hover:text-[#F1F5F9]"
+                  className="rounded-lg border border-[rgba(56,189,248,0.24)] p-1.5 text-[#CBD5E1] transition-colors hover:border-[#00E5FF] hover:text-[#F8FAFC]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -656,46 +656,46 @@ export function ProjectsSection() {
               {/* Title & Category */}
               <div className="mt-6">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[11px] tracking-widest text-[#A855F7]">
+                  <span className="font-mono text-xs tracking-widest text-[#D8B4FE]">
                     {drawerProject.categoryLabel.toUpperCase()}
                   </span>
                   {drawerProject.visibility === "PRIVATE" && (
-                    <span className="inline-flex items-center gap-1 rounded border border-[rgba(253,230,138,0.35)] bg-[rgba(253,230,138,0.08)] px-2 py-0.5 font-mono text-[10px] text-[#FDE68A]">
+                    <span className="inline-flex items-center gap-1 rounded border border-[rgba(253,230,138,0.4)] bg-[rgba(253,230,138,0.1)] px-2.5 py-0.5 font-mono text-xs text-[#FDE68A]">
                       <Lock className="h-3 w-3" />
                       PRIVATE ENTERPRISE SYSTEM
                     </span>
                   )}
                 </div>
 
-                <h3 className="mt-2 font-display text-2xl font-bold text-[#F1F5F9] sm:text-3xl">
+                <h3 className="mt-2 font-display text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
                   {drawerProject.title}
                 </h3>
-                <p className="mt-2 text-sm text-[#93C5FD]">
+                <p className="mt-2 font-sans text-[15px] font-medium text-[#93C5FD]">
                   {drawerProject.tagline}
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1]">
+                <p className="mt-4 font-sans text-[15px] leading-[1.6] text-[#CBD5E1] sm:text-base">
                   {drawerProject.summary}
                 </p>
               </div>
 
               {/* Problem & Solution */}
               <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-[rgba(168,85,247,0.28)] bg-[rgba(168,85,247,0.06)] p-4">
-                  <div className="flex items-center gap-2 font-mono text-[11px] tracking-widest text-[#D8B4FE]">
+                <div className="rounded-xl border border-[rgba(168,85,247,0.3)] bg-[rgba(168,85,247,0.08)] p-5">
+                  <div className="flex items-center gap-2 font-mono text-xs tracking-widest text-[#E9D5FF]">
                     <AlertTriangle className="h-3.5 w-3.5" />
                     <span>PROBLEM</span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#E2E8F0]">
+                  <p className="mt-2 font-sans text-sm leading-[1.6] text-[#E2E8F0]">
                     {drawerProject.problem}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[rgba(0,229,255,0.28)] bg-[rgba(0,229,255,0.06)] p-4">
-                  <div className="flex items-center gap-2 font-mono text-[11px] tracking-widest text-[#00E5FF]">
+                <div className="rounded-xl border border-[rgba(0,229,255,0.3)] bg-[rgba(0,229,255,0.08)] p-5">
+                  <div className="flex items-center gap-2 font-mono text-xs tracking-widest text-[#00E5FF]">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     <span>SOLUTION</span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#E2E8F0]">
+                  <p className="mt-2 font-sans text-sm leading-[1.6] text-[#E2E8F0]">
                     {drawerProject.solution}
                   </p>
                 </div>
@@ -710,9 +710,9 @@ export function ProjectsSection() {
                   {drawerProject.architecture.map((note, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 rounded-xl border border-[rgba(56,189,248,0.16)] bg-[rgba(10,15,32,0.8)] p-3.5 text-sm text-[#E2E8F0]"
+                      className="flex items-start gap-3 rounded-xl border border-[rgba(56,189,248,0.18)] bg-[rgba(10,15,32,0.84)] p-4 font-sans text-sm leading-[1.6] text-[#E2E8F0]"
                     >
-                      <span className="font-mono text-xs text-[#A855F7]">
+                      <span className="font-mono text-xs text-[#D8B4FE]">
                         0{idx + 1}
                       </span>
                       <span>{note}</span>
@@ -730,7 +730,7 @@ export function ProjectsSection() {
                   {drawerProject.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded border border-[rgba(56,189,248,0.25)] bg-[rgba(59,130,246,0.1)] px-3 py-1 font-mono text-xs text-[#F1F5F9]"
+                      className="rounded border border-[rgba(56,189,248,0.28)] bg-[rgba(59,130,246,0.12)] px-3 py-1 font-mono text-[13px] text-[#F8FAFC]"
                     >
                       {tech}
                     </span>

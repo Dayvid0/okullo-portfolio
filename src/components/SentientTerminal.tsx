@@ -249,19 +249,19 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-[rgba(56,189,248,0.28)] bg-[rgba(8,12,26,0.88)] shadow-[0_0_50px_rgba(59,130,246,0.12)] backdrop-blur-xl">
       {/* Terminal Chrome */}
-      <div className="flex items-center justify-between border-b border-[rgba(56,189,248,0.18)] bg-[rgba(10,15,32,0.92)] px-4 py-3 font-mono text-xs">
+      <div className="flex items-center justify-between border-b border-[rgba(56,189,248,0.18)] bg-[rgba(10,15,32,0.92)] px-5 py-3.5 font-mono text-xs">
         <div className="flex items-center gap-2 text-[#00E5FF]">
           <TerminalIcon className="h-4 w-4" />
           <span>okullo@sentient-matrix:~</span>
         </div>
-        <div className="flex items-center gap-3 text-[11px] text-[#94A3B8]">
+        <div className="flex items-center gap-3 text-xs text-[#CBD5E1]">
           <span>MODE: {sceneMode === "matrix" ? "NEBULA" : "NEURAL"}</span>
           <span className="h-2 w-2 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]" />
         </div>
       </div>
 
       {/* Quick Command Chips */}
-      <div className="flex flex-wrap gap-1.5 border-b border-[rgba(56,189,248,0.12)] bg-[rgba(4,6,14,0.68)] px-4 py-2.5">
+      <div className="flex flex-wrap gap-2 border-b border-[rgba(56,189,248,0.12)] bg-[rgba(4,6,14,0.72)] px-5 py-3">
         {QUICK_COMMANDS.map((cmd) => (
           <button
             key={cmd}
@@ -270,7 +270,7 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
               runCommand(cmd);
               inputRef.current?.focus();
             }}
-            className="rounded border border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.82)] px-2.5 py-1 font-mono text-[11px] text-[#BAE6FD] transition-colors hover:border-[#A855F7] hover:text-[#E9D5FF]"
+            className="rounded border border-[rgba(56,189,248,0.26)] bg-[rgba(10,15,32,0.85)] px-2.5 py-1 font-mono text-xs text-[#E0F2FE] transition-colors hover:border-[#C084FC] hover:text-[#F8FAFC]"
           >
             {cmd}
           </button>
@@ -281,15 +281,15 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
       <div
         ref={scrollBoxRef}
         onClick={() => inputRef.current?.focus()}
-        className={`overflow-y-auto px-4 py-4 font-mono text-xs leading-relaxed sm:text-[13px] ${
+        className={`overflow-y-auto px-5 py-5 font-mono text-[13px] leading-[1.6] sm:text-sm ${
           compact ? "h-72 sm:h-80" : "h-80 sm:h-96"
         }`}
       >
         {entries.map((entry) => (
           <div key={entry.id} className="mb-3">
             {entry.kind === "input" ? (
-              <div className="flex items-center gap-2 text-[#F1F5F9]">
-                <span className="text-[#A855F7]">$</span>
+              <div className="flex items-center gap-2 text-[#F8FAFC]">
+                <span className="text-[#D8B4FE]">$</span>
                 <span>{entry.lines[0]}</span>
               </div>
             ) : (
@@ -316,7 +316,7 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
       {/* Command Input */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 border-t border-[rgba(56,189,248,0.18)] bg-[rgba(4,6,14,0.88)] px-4 py-3 font-mono text-xs sm:text-sm"
+        className="flex items-center gap-2 border-t border-[rgba(56,189,248,0.18)] bg-[rgba(4,6,14,0.9)] px-5 py-3.5 font-mono text-sm"
       >
         <span className="text-[#00E5FF]">$</span>
         <input
@@ -329,15 +329,15 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
           aria-label="Sentient terminal command input"
           autoComplete="off"
           spellCheck={false}
-          className="w-full bg-transparent text-[#F1F5F9] placeholder-[#64748B] focus:outline-none"
+          className="w-full bg-transparent text-[#F8FAFC] placeholder-[#A8B8CE] focus:outline-none"
         />
         <button
           type="submit"
           aria-label="Run command"
-          className="inline-flex items-center gap-1 rounded border border-[rgba(59,130,246,0.4)] bg-[rgba(59,130,246,0.16)] px-2.5 py-1 text-[11px] text-[#00E5FF] transition-colors hover:border-[#A855F7] hover:bg-[rgba(168,85,247,0.2)] hover:text-[#F1F5F9]"
+          className="inline-flex items-center gap-1 rounded border border-[rgba(59,130,246,0.45)] bg-[rgba(59,130,246,0.18)] px-3 py-1 text-xs text-[#00E5FF] transition-colors hover:border-[#C084FC] hover:bg-[rgba(168,85,247,0.22)] hover:text-[#F8FAFC]"
         >
           <span>RUN</span>
-          <CornerDownLeft className="h-3 w-3" />
+          <CornerDownLeft className="h-3.5 w-3.5" />
         </button>
       </form>
     </div>
@@ -347,17 +347,17 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
 export function TerminalSection() {
   return (
     <section id="terminal" className="relative px-4 py-24 sm:px-6">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1160px]">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
               03 // NEURAL.TERMINAL
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F1F5F9] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
               Interactive Sentient CLI
             </h2>
           </div>
-          <p className="font-mono text-xs text-[#94A3B8]">
+          <p className="font-mono text-xs text-[#A8B8CE]">
             SHORTCUT: CTRL+K / ⌘K · CLIENT-SIDE RUNTIME
           </p>
         </div>
@@ -385,7 +385,7 @@ export function TerminalModal() {
         className="relative w-full max-w-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-2 flex items-center justify-between font-mono text-xs text-[#94A3B8]">
+        <div className="mb-2 flex items-center justify-between font-mono text-xs text-[#CBD5E1]">
           <span>SENTIENT_TERMINAL // QUICK OVERLAY</span>
           <button
             type="button"

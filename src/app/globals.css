@@ -8,16 +8,17 @@
 
 :root {
   --bg-void: #04060e;
-  --panel-glass: rgba(10, 15, 32, 0.68);
-  --border-hud: rgba(56, 189, 248, 0.22);
+  --panel-glass: rgba(10, 15, 32, 0.78);
+  --border-hud: rgba(56, 189, 248, 0.24);
   --border-violet: rgba(168, 85, 247, 0.45);
   --accent-blue: #3b82f6;
   --accent-cyan: #00e5ff;
   --accent-violet: #a855f7;
   --accent-magenta: #d946ef;
   --accent-core: #fde68a;
-  --ink-primary: #f1f5f9;
-  --ink-secondary: #94a3b8;
+  --ink-primary: #f8fafc;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #a8b8ce;
 }
 
 html {
@@ -37,13 +38,15 @@ body {
   background-color: var(--bg-void);
   color: var(--ink-primary);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
   background: rgba(59, 130, 246, 0.35);
-  color: #f1f5f9;
+  color: #f8fafc;
 }
 
 .space-grid-fallback {

@@ -130,7 +130,7 @@ export function CyborgPortrait() {
                   strokeWidth="1.5"
                 />
               </svg>
-              <span className="mt-3 font-mono text-[11px] tracking-widest text-[#94A3B8]">
+              <span className="mt-3 font-mono text-xs tracking-widest text-[#A8B8CE]">
                 HOLOGRAPHIC_AVATAR // STANDBY
               </span>
             </div>
@@ -273,34 +273,34 @@ export function CyborgPortrait() {
           </svg>
 
           {/* Bottom Overlaid Identity Telemetry Bar */}
-          <div className="absolute inset-x-3 bottom-3 z-30 flex items-center justify-between rounded-lg border border-[rgba(56,189,248,0.28)] bg-[rgba(4,6,14,0.82)] px-3 py-2 font-mono text-[10px] backdrop-blur-md">
-            <div className="flex items-center gap-2 text-[#F1F5F9]">
+          <div className="absolute inset-x-3 bottom-3 z-30 flex items-center justify-between rounded-lg border border-[rgba(56,189,248,0.3)] bg-[rgba(4,6,14,0.88)] px-3 py-2 font-mono text-xs backdrop-blur-md">
+            <div className="flex items-center gap-2 text-[#F8FAFC]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#00E5FF]" />
-              <span>IDENTITY: HUMAN // AI_ENGINEER</span>
+              <span>HUMAN // AI_ENGINEER</span>
             </div>
-            <span className="text-[#A855F7]">
+            <span className="text-[#D8B4FE]">
               SYNC: {activeScan ? "99.9%" : "99.4%"}
             </span>
           </div>
         </div>
 
         {/* Interactive Footer Control Strip */}
-        <div className="mt-2.5 flex items-center justify-between px-1 font-mono text-[10px] text-[#94A3B8]">
+        <div className="mt-2.5 flex items-center justify-between px-1 font-mono text-xs text-[#CBD5E1]">
           <span className="inline-flex items-center gap-1.5">
-            <Cpu className="h-3 w-3 text-[#3B82F6]" />
-            <span>SENTIENT_PORTRAIT // v2.6</span>
+            <Cpu className="h-3.5 w-3.5 text-[#60A5FA]" />
+            <span>SENTIENT // v2.6</span>
           </span>
           <button
             type="button"
             onClick={() => setScanBoost((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 transition-all ${
               scanBoost
-                ? "border-[#A855F7] bg-[rgba(168,85,247,0.22)] text-[#F1F5F9]"
-                : "border-[rgba(56,189,248,0.28)] bg-[rgba(59,130,246,0.1)] text-[#00E5FF] hover:border-[#00E5FF]"
+                ? "border-[#C084FC] bg-[rgba(168,85,247,0.24)] text-[#F8FAFC]"
+                : "border-[rgba(56,189,248,0.3)] bg-[rgba(59,130,246,0.12)] text-[#00E5FF] hover:border-[#00E5FF]"
             }`}
           >
-            <ScanEye className="h-3 w-3" />
-            <span>{scanBoost ? "[ SCAN: ACTIVE ]" : "[ NEURAL SCAN ]"}</span>
+            <ScanEye className="h-3.5 w-3.5" />
+            <span>{scanBoost ? "[ SCAN: ON ]" : "[ NEURAL SCAN ]"}</span>
           </button>
         </div>
       </div>

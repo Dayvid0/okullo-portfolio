@@ -48,14 +48,14 @@ export function HudHeader() {
   const linkedin = PROFILE.socials.find((s) => s.id === "linkedin");
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-[rgba(56,189,248,0.18)] bg-[rgba(4,6,14,0.72)] backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-[rgba(56,189,248,0.18)] bg-[rgba(4,6,14,0.78)] backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between px-4 sm:px-6">
         {/* Left: Futuristic Corner-Bracket Brand Lockup */}
         <a
           href="#boot"
-          className="group flex items-center gap-3 font-mono text-xs tracking-widest text-[#F1F5F9]"
+          className="group flex items-center gap-3 font-mono text-xs tracking-widest text-[#F8FAFC]"
         >
-          <span className="relative inline-flex items-center px-2.5 py-1 font-display text-sm font-semibold tracking-wider text-[#F1F5F9] transition-colors group-hover:text-[#00E5FF]">
+          <span className="relative inline-flex items-center px-2.5 py-1 font-display text-sm font-semibold tracking-wider text-[#F8FAFC] transition-colors group-hover:text-[#00E5FF]">
             <span
               aria-hidden="true"
               className="absolute left-0 top-0 h-2.5 w-1.5 border-l border-t border-[#00E5FF]"
@@ -74,7 +74,7 @@ export function HudHeader() {
             />
             OKULLO DAVID
           </span>
-          <span className="hidden items-center gap-1.5 rounded-full border border-[rgba(56,189,248,0.25)] bg-[rgba(10,15,32,0.7)] px-2.5 py-0.5 text-[10px] text-[#00E5FF] xl:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-full border border-[rgba(56,189,248,0.28)] bg-[rgba(10,15,32,0.78)] px-2.5 py-0.5 text-xs text-[#00E5FF] xl:inline-flex">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00E5FF]" />
             {sceneMode === "matrix" ? "NEBULA" : "NEURAL"}
           </span>
@@ -89,7 +89,7 @@ export function HudHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="font-mono text-xs tracking-wider text-[#94A3B8] transition-colors hover:text-[#00E5FF]"
+              className="font-mono text-xs tracking-wider text-[#CBD5E1] transition-colors hover:text-[#00E5FF]"
             >
               {item.label}
             </a>
@@ -104,7 +104,7 @@ export function HudHeader() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub profile"
-              className="hidden items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.2)] bg-[rgba(10,15,32,0.68)] px-2.5 py-1.5 font-mono text-[11px] text-[#CBD5E1] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF] md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.24)] bg-[rgba(10,15,32,0.78)] px-2.5 py-1.5 font-mono text-xs text-[#E2E8F0] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF] md:inline-flex"
             >
               <GitHubIcon className="h-3.5 w-3.5" />
               <span className="hidden xl:inline">GitHub</span>
@@ -117,7 +117,7 @@ export function HudHeader() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn profile"
-              className="hidden items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.2)] bg-[rgba(10,15,32,0.68)] px-2.5 py-1.5 font-mono text-[11px] text-[#CBD5E1] transition-colors hover:border-[#A855F7] hover:text-[#A855F7] md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.24)] bg-[rgba(10,15,32,0.78)] px-2.5 py-1.5 font-mono text-xs text-[#E2E8F0] transition-colors hover:border-[#D8B4FE] hover:text-[#D8B4FE] md:inline-flex"
             >
               <LinkedInIcon className="h-3.5 w-3.5" />
               <span className="hidden xl:inline">LinkedIn</span>
@@ -128,20 +128,20 @@ export function HudHeader() {
             type="button"
             onClick={toggleFxLevel}
             aria-label={`Toggle 3D background effects, currently ${fxLevel === "HIGH" ? "ON" : "OFF"}`}
-            className="flex items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.68)] px-2.5 py-1.5 font-mono text-[11px] tracking-wider text-[#F1F5F9] transition-all hover:border-[#00E5FF] hover:text-[#00E5FF]"
+            className="flex items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.26)] bg-[rgba(10,15,32,0.78)] px-2.5 py-1.5 font-mono text-xs tracking-wider text-[#F8FAFC] transition-all hover:border-[#00E5FF] hover:text-[#00E5FF]"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#A855F7]" />
+            <Sparkles className="h-3.5 w-3.5 text-[#D8B4FE]" />
             <span>3D: {fxLevel === "HIGH" ? "ON" : "OFF"}</span>
           </button>
 
           <button
             type="button"
             onClick={openTerminal}
-            className="hidden items-center gap-1.5 rounded-lg border border-[rgba(59,130,246,0.4)] bg-[rgba(59,130,246,0.14)] px-3 py-1.5 font-mono text-[11px] font-medium tracking-wider text-[#00E5FF] transition-all hover:border-[#A855F7] hover:bg-[rgba(168,85,247,0.18)] hover:text-[#F1F5F9] sm:flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-[rgba(59,130,246,0.45)] bg-[rgba(59,130,246,0.16)] px-3 py-1.5 font-mono text-xs font-medium tracking-wider text-[#00E5FF] transition-all hover:border-[#A855F7] hover:bg-[rgba(168,85,247,0.2)] hover:text-[#F8FAFC] sm:flex"
           >
             <Terminal className="h-3.5 w-3.5" />
             <span>&gt;_ CLI</span>
-            <kbd className="ml-0.5 rounded bg-[rgba(4,6,14,0.75)] px-1 py-0.5 text-[9px] text-[#94A3B8]">
+            <kbd className="ml-0.5 rounded bg-[rgba(4,6,14,0.85)] px-1.5 py-0.5 text-xs text-[#CBD5E1]">
               ⌘K
             </kbd>
           </button>
@@ -150,7 +150,7 @@ export function HudHeader() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.75)] text-[#F1F5F9] lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(56,189,248,0.24)] bg-[rgba(10,15,32,0.78)] text-[#F8FAFC] lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" />
