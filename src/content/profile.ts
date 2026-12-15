@@ -54,7 +54,8 @@ export interface ProjectModule {
   tagline: string;
   summary: string;
   problem: string;
-  solution: string;
+  whatIBuilt: string;
+  outcome: string;
   architecture: string[];
   stack: string[];
   repoUrl: string | null;
@@ -212,21 +213,60 @@ export const PROFILE: ProfileData = {
 
   projects: [
     {
-      id: "proj-ethos",
+      id: "proj-erp-reconciliation",
       code: "DEPLOY.01",
+      title: "ERP & Financial Reconciliation Automation",
+      categoryLabel: "Featured · Systems Integration & Automation",
+      domain: "SYSTEMS",
+      visibility: "PRIVATE",
+      featured: true,
+      tagline:
+        "Intelligent QuickBooks Online & Odoo ERP financial operations bridge",
+      summary:
+        "An intelligent automation system connecting QuickBooks Online and Odoo ERP to automate document processing, sales order creation, invoice workflows, delivery validation, and bank reconciliation.",
+      problem:
+        "Manual data entry and reconciliation across ERP and accounting platforms introduces billing discrepancies, slow turnaround times, and high operational overhead.",
+      whatIBuilt:
+        "Engineered a multi-stage Python automation pipeline combining REST APIs, XML-RPC, SQL validation, browser automation, and AI agent orchestration with strict draft-first financial safeguards.",
+      outcome:
+        "Automated cross-system invoice, sales order, and bank reconciliation workflows with draft-first safeguards. [TODO: add real metrics for ERP project — e.g., hours saved/week, reconciliation accuracy, or invoices processed/month]",
+      stack: [
+        "Python",
+        "Odoo ERP",
+        "QuickBooks Online",
+        "REST APIs",
+        "SQL",
+        "AI Agents",
+        "Model Orchestration",
+        "Browser Automation",
+      ],
+      architecture: [
+        "Multi-stage cross-system financial validation between QuickBooks Online and Odoo ERP",
+        "Automated invoice, sales order lifecycle, and delivery verification workflows",
+        "Bank statement matching and evidence-based reconciliation checks",
+        "Draft-first execution safeguards to prevent unreviewed financial mutations",
+      ],
+      repoUrl: null,
+      liveUrl: null,
+    },
+    {
+      id: "proj-ethos",
+      code: "DEPLOY.02",
       title: "ETHOS",
-      categoryLabel: "Flagship · Full-Stack Product Engineering",
+      categoryLabel: "Full-Stack Product Engineering",
       domain: "FULL-STACK",
       visibility: "PUBLIC",
-      featured: true,
+      featured: false,
       tagline:
         "Personal development, habit tracking, journaling & finance platform",
       summary:
         "A private-by-default personal development and productivity platform designed to help people organize their lives, build consistent habits, manage goals, reflect through journaling, and track finances.",
       problem:
-        "Most productivity tools fragment habits, journaling, goals, and personal finance across disconnected apps and fail gracefully when connectivity drops.",
-      solution:
+        "Most productivity tools fragment habits, journaling, goals, and personal finance across disconnected apps and fail when connectivity drops.",
+      whatIBuilt:
         "Built a unified, offline-capable Next.js PWA with multi-tenant session isolation, modular life-tracking domains, and automated background recurrence workflows.",
+      outcome:
+        "Shipped a live full-stack PWA spanning 43 routes, 114 API handlers, 32 database migrations, and 62 automated test files. [TODO: add user/usage metrics if applicable]",
       stack: [
         "Next.js 16",
         "React 19",
@@ -249,40 +289,6 @@ export const PROFILE: ProfileData = {
       liveUrl: "https://ethos-habits.vercel.app/",
     },
     {
-      id: "proj-erp-reconciliation",
-      code: "DEPLOY.02",
-      title: "ERP & Financial Reconciliation Automation",
-      categoryLabel: "Systems Integration & Automation",
-      domain: "SYSTEMS",
-      visibility: "PRIVATE",
-      tagline:
-        "Intelligent QuickBooks Online & Odoo ERP financial operations bridge",
-      summary:
-        "An intelligent automation system connecting QuickBooks Online and Odoo ERP to automate document processing, sales order creation, invoice workflows, delivery validation, and bank reconciliation.",
-      problem:
-        "Manual data entry and reconciliation across ERP and accounting platforms introduces billing discrepancies, slow turnaround times, and high operational overhead.",
-      solution:
-        "Engineered a multi-stage Python automation pipeline combining REST APIs, SQL validation, browser automation, and AI agent orchestration with strict draft-first financial safeguards.",
-      stack: [
-        "Python",
-        "Odoo ERP",
-        "QuickBooks Online",
-        "REST APIs",
-        "SQL",
-        "AI Agents",
-        "Model Orchestration",
-        "Browser Automation",
-      ],
-      architecture: [
-        "Multi-stage cross-system financial validation between QuickBooks Online and Odoo ERP",
-        "Automated invoice, sales order lifecycle, and delivery verification workflows",
-        "Bank statement matching and evidence-based reconciliation checks",
-        "Draft-first execution safeguards to prevent unreviewed financial mutations",
-      ],
-      repoUrl: null,
-      liveUrl: null,
-    },
-    {
       id: "proj-player-value-predictor",
       code: "DEPLOY.03",
       title: "Player Value Predictor",
@@ -295,8 +301,10 @@ export const PROFILE: ProfileData = {
         "A football player valuation application estimating top-five-league transfer market values from player profiles and match statistics, paired with plain-English AI explanations.",
       problem:
         "Raw statistical valuation models output opaque numbers that scouts, analysts, and fans struggle to interpret or trust.",
-      solution:
-        "Wrapped a benchmarked valuation model inside a production-ready FastAPI service with structured AI explanation generation and deterministic fallbacks when LLM APIs are unavailable.",
+      whatIBuilt:
+        "Wrapped a benchmarked LightGBM valuation model inside a production-ready FastAPI service with structured AI explanation generation and deterministic fallbacks when LLM APIs are unavailable.",
+      outcome:
+        "Delivered a documented FastAPI valuation service with LightGBM holdout R² 0.763 and natural-language AI explanations with deterministic fallbacks.",
       stack: [
         "Python",
         "FastAPI",
@@ -330,8 +338,10 @@ export const PROFILE: ProfileData = {
         "A Chrome MV3 extension and FastAPI streaming relay that captures meeting-tab and microphone audio without joining as a bot, delivering live diarized transcripts and rolling AI summaries.",
       problem:
         "Meeting bots are intrusive and often blocked by clients, while raw transcripts require manual cleanup to extract decisions and action items.",
-      solution:
-        "Built a local-capture MV3 extension streaming audio through a FastAPI relay to Deepgram for real-time transcription and Gemini for rolling summaries, decisions, and Markdown export.",
+      whatIBuilt:
+        "Built a local-capture MV3 extension streaming audio through a FastAPI WebSocket relay to Deepgram for real-time transcription and Gemini for rolling summaries, decisions, and Markdown export.",
+      outcome:
+        "Built a working bot-free Chrome MV3 extension + FastAPI/Deepgram/Gemini streaming pipeline with Markdown export. [TODO: add live demo URL once published]",
       stack: [
         "TypeScript",
         "Chrome MV3",
