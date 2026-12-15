@@ -75,15 +75,15 @@ export function UplinkSection() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs tracking-widest text-[#00FFA3]">
+            <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
               05 // UPLINK
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#E2F8FF] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F1F5F9] sm:text-4xl">
               Establish Uplink
             </h2>
           </div>
-          <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[#8FB4C2]">
-            <MapPin className="h-3.5 w-3.5 text-[#00FFA3]" />
+          <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[#94A3B8]">
+            <MapPin className="h-3.5 w-3.5 text-[#A855F7]" />
             <span>{identity.location.toUpperCase()}</span>
           </p>
         </div>
@@ -92,16 +92,16 @@ export function UplinkSection() {
           {/* Direct Verified Channels + Social Profiles */}
           <div className="space-y-5 lg:col-span-5">
             {/* Email Card */}
-            <div className="rounded-2xl border border-[rgba(0,255,163,0.22)] bg-[rgba(7,13,18,0.78)] p-5 backdrop-blur-md">
+            <div className="rounded-2xl border border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.68)] p-5 backdrop-blur-xl">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 font-mono text-xs text-[#00FFA3]">
+                <span className="flex items-center gap-2 font-mono text-xs text-[#00E5FF]">
                   <Mail className="h-4 w-4" />
                   PRIMARY_EMAIL
                 </span>
                 <button
                   type="button"
                   onClick={() => copyValue("email", identity.email)}
-                  className="inline-flex items-center gap-1.5 rounded border border-[rgba(0,255,163,0.25)] bg-[rgba(0,255,163,0.08)] px-2.5 py-1 font-mono text-[11px] text-[#00FFA3] transition-colors hover:bg-[rgba(0,255,163,0.18)]"
+                  className="inline-flex items-center gap-1.5 rounded border border-[rgba(0,229,255,0.28)] bg-[rgba(0,229,255,0.08)] px-2.5 py-1 font-mono text-[11px] text-[#00E5FF] transition-colors hover:bg-[rgba(0,229,255,0.18)]"
                 >
                   {copiedField === "email" ? (
                     <>
@@ -118,23 +118,23 @@ export function UplinkSection() {
               </div>
               <a
                 href={`mailto:${identity.email}`}
-                className="mt-3 block break-all font-mono text-sm text-[#E2F8FF] transition-colors hover:text-[#00FFA3] sm:text-base"
+                className="mt-3 block break-all font-mono text-sm text-[#F1F5F9] transition-colors hover:text-[#00E5FF] sm:text-base"
               >
                 {identity.email}
               </a>
             </div>
 
             {/* Phone Card */}
-            <div className="rounded-2xl border border-[rgba(0,255,163,0.22)] bg-[rgba(7,13,18,0.78)] p-5 backdrop-blur-md">
+            <div className="rounded-2xl border border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.68)] p-5 backdrop-blur-xl">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 font-mono text-xs text-[#00F0FF]">
+                <span className="flex items-center gap-2 font-mono text-xs text-[#A855F7]">
                   <Phone className="h-4 w-4" />
                   DIRECT_VOICE
                 </span>
                 <button
                   type="button"
                   onClick={() => copyValue("phone", identity.phone)}
-                  className="inline-flex items-center gap-1.5 rounded border border-[rgba(0,240,255,0.25)] bg-[rgba(0,240,255,0.08)] px-2.5 py-1 font-mono text-[11px] text-[#00F0FF] transition-colors hover:bg-[rgba(0,240,255,0.18)]"
+                  className="inline-flex items-center gap-1.5 rounded border border-[rgba(168,85,247,0.32)] bg-[rgba(168,85,247,0.1)] px-2.5 py-1 font-mono text-[11px] text-[#E9D5FF] transition-colors hover:bg-[rgba(168,85,247,0.22)]"
                 >
                   {copiedField === "phone" ? (
                     <>
@@ -151,16 +151,16 @@ export function UplinkSection() {
               </div>
               <a
                 href={`tel:${identity.phone.replace(/\s+/g, "")}`}
-                className="mt-3 block font-mono text-sm text-[#E2F8FF] transition-colors hover:text-[#00F0FF] sm:text-base"
+                className="mt-3 block font-mono text-sm text-[#F1F5F9] transition-colors hover:text-[#A855F7] sm:text-base"
               >
                 {identity.phone}
               </a>
             </div>
 
             {/* Verified Social Links */}
-            <div className="rounded-2xl border border-[rgba(0,255,163,0.18)] bg-[rgba(7,13,18,0.78)] p-5 backdrop-blur-md">
-              <div className="mb-3 flex items-center gap-2 font-mono text-xs text-[#8FB4C2]">
-                <Link2 className="h-4 w-4 text-[#00FFA3]" />
+            <div className="rounded-2xl border border-[rgba(56,189,248,0.2)] bg-[rgba(10,15,32,0.68)] p-5 backdrop-blur-xl">
+              <div className="mb-3 flex items-center gap-2 font-mono text-xs text-[#94A3B8]">
+                <Link2 className="h-4 w-4 text-[#3B82F6]" />
                 <span>EXTERNAL_NODES</span>
               </div>
               <div className="space-y-2.5">
@@ -170,10 +170,10 @@ export function UplinkSection() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-[rgba(0,255,163,0.18)] bg-[rgba(3,5,7,0.65)] px-3.5 py-2.5 font-mono text-xs text-[#E2F8FF] transition-colors hover:border-[#00FFA3] hover:text-[#00FFA3]"
+                    className="flex items-center justify-between rounded-xl border border-[rgba(56,189,248,0.2)] bg-[rgba(4,6,14,0.65)] px-3.5 py-2.5 font-mono text-xs text-[#F1F5F9] transition-colors hover:border-[#A855F7] hover:text-[#00E5FF]"
                   >
                     <span>{social.label}</span>
-                    <span className="inline-flex items-center gap-1.5 text-[#8FB4C2]">
+                    <span className="inline-flex items-center gap-1.5 text-[#94A3B8]">
                       <span>{social.handle}</span>
                       <ExternalLink className="h-3.5 w-3.5" />
                     </span>
@@ -186,16 +186,16 @@ export function UplinkSection() {
           {/* Static-friendly Mailto / Copy Message Composer */}
           <form
             onSubmit={handleOpenMailClient}
-            className="rounded-2xl border border-[rgba(0,255,163,0.22)] bg-[rgba(7,13,18,0.78)] p-6 backdrop-blur-md sm:p-7 lg:col-span-7"
+            className="rounded-2xl border border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.68)] p-6 backdrop-blur-xl sm:p-7 lg:col-span-7"
           >
-            <div className="mb-5 flex items-center justify-between border-b border-[rgba(0,255,163,0.14)] pb-3 font-mono text-xs">
-              <span className="text-[#00FFA3]">TRANSMISSION_COMPOSER</span>
-              <span className="text-[#8FB4C2]">DIRECT MAILTO DISPATCH</span>
+            <div className="mb-5 flex items-center justify-between border-b border-[rgba(56,189,248,0.16)] pb-3 font-mono text-xs">
+              <span className="text-[#00E5FF]">TRANSMISSION_COMPOSER</span>
+              <span className="text-[#94A3B8]">DIRECT MAILTO DISPATCH</span>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="font-mono text-[11px] tracking-wider text-[#8FB4C2]">
+                <span className="font-mono text-[11px] tracking-wider text-[#94A3B8]">
                   SENDER_ID
                 </span>
                 <input
@@ -203,12 +203,12 @@ export function UplinkSection() {
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="Your name or organization"
-                  className="mt-1.5 w-full rounded-lg border border-[rgba(0,255,163,0.2)] bg-[rgba(3,5,7,0.8)] px-3.5 py-2.5 text-sm text-[#E2F8FF] placeholder-[#5B7A88] focus:border-[#00FFA3] focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-[rgba(56,189,248,0.22)] bg-[rgba(4,6,14,0.82)] px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder-[#64748B] focus:border-[#00E5FF] focus:outline-none"
                 />
               </label>
 
               <label className="block">
-                <span className="font-mono text-[11px] tracking-wider text-[#8FB4C2]">
+                <span className="font-mono text-[11px] tracking-wider text-[#94A3B8]">
                   SUBJECT
                 </span>
                 <input
@@ -216,13 +216,13 @@ export function UplinkSection() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Role, collaboration, or project inquiry"
-                  className="mt-1.5 w-full rounded-lg border border-[rgba(0,255,163,0.2)] bg-[rgba(3,5,7,0.8)] px-3.5 py-2.5 text-sm text-[#E2F8FF] placeholder-[#5B7A88] focus:border-[#00FFA3] focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-[rgba(56,189,248,0.22)] bg-[rgba(4,6,14,0.82)] px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder-[#64748B] focus:border-[#00E5FF] focus:outline-none"
                 />
               </label>
             </div>
 
             <label className="mt-4 block">
-              <span className="font-mono text-[11px] tracking-wider text-[#8FB4C2]">
+              <span className="font-mono text-[11px] tracking-wider text-[#94A3B8]">
                 MESSAGE_PAYLOAD
               </span>
               <textarea
@@ -230,23 +230,23 @@ export function UplinkSection() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={`Write your message to ${identity.name}...`}
-                className="mt-1.5 w-full resize-y rounded-lg border border-[rgba(0,255,163,0.2)] bg-[rgba(3,5,7,0.8)] px-3.5 py-2.5 text-sm text-[#E2F8FF] placeholder-[#5B7A88] focus:border-[#00FFA3] focus:outline-none"
+                className="mt-1.5 w-full resize-y rounded-lg border border-[rgba(56,189,248,0.22)] bg-[rgba(4,6,14,0.82)] px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder-[#64748B] focus:border-[#00E5FF] focus:outline-none"
               />
             </label>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#00FFA3] bg-[rgba(0,255,163,0.14)] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#00FFA3] transition-all hover:bg-[#00FFA3] hover:text-[#030507]"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#3B82F6] bg-gradient-to-r from-[rgba(37,99,235,0.3)] to-[rgba(168,85,247,0.26)] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#F1F5F9] transition-all hover:border-[#00E5FF] hover:shadow-[0_0_24px_rgba(0,229,255,0.25)]"
               >
-                <Send className="h-3.5 w-3.5" />
+                <Send className="h-3.5 w-3.5 text-[#00E5FF]" />
                 <span>DISPATCH VIA MAIL CLIENT</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleCopyPayload}
-                className="inline-flex items-center gap-2 rounded-lg border border-[rgba(0,240,255,0.3)] bg-[rgba(0,240,255,0.08)] px-4 py-2.5 font-mono text-xs tracking-wider text-[#00F0FF] transition-colors hover:bg-[rgba(0,240,255,0.18)]"
+                className="inline-flex items-center gap-2 rounded-lg border border-[rgba(168,85,247,0.35)] bg-[rgba(168,85,247,0.1)] px-4 py-2.5 font-mono text-xs tracking-wider text-[#E9D5FF] transition-colors hover:bg-[rgba(168,85,247,0.22)]"
               >
                 {copiedField === "payload" ? (
                   <>
@@ -263,7 +263,7 @@ export function UplinkSection() {
             </div>
 
             {composedStatus && (
-              <p className="mt-4 font-mono text-xs text-[#00FFA3]">
+              <p className="mt-4 font-mono text-xs text-[#00E5FF]">
                 &gt; {composedStatus}
               </p>
             )}
@@ -271,9 +271,9 @@ export function UplinkSection() {
         </div>
 
         {/* Clean Footer Bar */}
-        <footer className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-[rgba(0,255,163,0.14)] pt-6 font-mono text-xs text-[#6F8E9B] sm:flex-row">
+        <footer className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-[rgba(56,189,248,0.16)] pt-6 font-mono text-xs text-[#94A3B8] sm:flex-row">
           <span>
-            {identity.name.toUpperCase()} · {identity.location.toUpperCase()}
+            [ {identity.name.toUpperCase()} ] · {identity.location.toUpperCase()}
           </span>
           <div className="flex flex-wrap items-center gap-5">
             {socials.map((social) => (
@@ -282,7 +282,7 @@ export function UplinkSection() {
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[#8FB4C2] transition-colors hover:text-[#00FFA3]"
+                className="text-[#94A3B8] transition-colors hover:text-[#00E5FF]"
               >
                 {social.label}
               </a>

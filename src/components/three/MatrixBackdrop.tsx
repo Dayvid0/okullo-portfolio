@@ -7,7 +7,7 @@ const SentientMatrixScene = dynamic(() => import("./SentientMatrixScene"), {
   loading: () => (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 bg-[#030507]"
+      className="pointer-events-none fixed inset-0 -z-10 bg-[#04060E]"
     />
   ),
 });

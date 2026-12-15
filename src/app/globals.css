@@ -7,19 +7,23 @@
 }
 
 :root {
-  --bg-void: #030507;
-  --panel-obsidian: rgba(7, 13, 18, 0.76);
-  --border-hud: rgba(0, 255, 163, 0.18);
-  --accent-emerald: #00ffa3;
-  --accent-cyan: #00f0ff;
-  --accent-amber: #ffb020;
-  --ink-ice: #e2f8ff;
+  --bg-void: #04060e;
+  --panel-glass: rgba(10, 15, 32, 0.68);
+  --border-hud: rgba(56, 189, 248, 0.22);
+  --border-violet: rgba(168, 85, 247, 0.45);
+  --accent-blue: #3b82f6;
+  --accent-cyan: #00e5ff;
+  --accent-violet: #a855f7;
+  --accent-magenta: #d946ef;
+  --accent-core: #fde68a;
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #94a3b8;
 }
 
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-void);
-  color: var(--ink-ice);
+  color: var(--ink-primary);
   color-scheme: dark;
 }
 
@@ -31,20 +35,75 @@ html {
 
 body {
   background-color: var(--bg-void);
-  color: var(--ink-ice);
+  color: var(--ink-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgba(0, 255, 163, 0.28);
-  color: #e2f8ff;
+  background: rgba(59, 130, 246, 0.35);
+  color: #f1f5f9;
 }
 
-.cyber-grid-fallback {
+.space-grid-fallback {
   background-image:
-    linear-gradient(to right, rgba(0, 255, 163, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 255, 163, 0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@keyframes scanline-sweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+}
+
+@keyframes data-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes reticle-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-scanline {
+  animation: scanline-sweep 4.6s ease-in-out infinite;
+}
+
+.animate-data-flow {
+  animation: data-flow 1.8s linear infinite;
+}
+
+.animate-reticle-spin {
+  animation: reticle-spin 16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scanline,
+  .animate-data-flow,
+  .animate-reticle-spin {
+    animation: none;
+  }
 }

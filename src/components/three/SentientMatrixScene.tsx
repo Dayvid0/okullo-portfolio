@@ -1,14 +1,10 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useMatrixControl, type SceneMode } from "../MatrixControlContext";
 
-/**
- * Deterministic PRNG so the 3D field is reproducible across mounts without
- * hydration/render jitter.
- */
 function createSeededRandom(seed: number) {
   let state = seed >>> 0;
   return () => {
@@ -17,333 +13,359 @@ function createSeededRandom(seed: number) {
   };
 }
 
-/**
- * Generates an offscreen canvas texture atlas (8x8 = 64 glyphs) containing
- * crisp cybernetic katakana, hexadecimal, binary, and math/code operators.
- */
-function createGlyphAtlasTexture(): THREE.CanvasTexture {
-  const grid = 8;
-  const cellSize = 64;
-  const size = grid * cellSize;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-
-  const glyphs = [
-    "0", "1", "A", "F", "X", "Z", "λ", "Σ",
-    "Ω", "Δ", "π", "∞", "≠", "≈", "≡", "⊕",
-    "アイ", "ウ", "エ", "オ", "カ", "キ", "ク", "ケ",
-    "コ", "サ", "シ", "ス", "セ", "ソ", "タ", "チ",
-    "ツ", "テ", "ト", "ナ", "ニ", "ヌ", "ネ", "ノ",
-    "ハ", "ヒ", "フ", "ヘ", "ホ", "マ", "ミ", "ム",
-    "メ", "モ", "ヤ", "ユ", "ヨ", "ラ", "リ", "ル",
-    "<", ">", "/", "{", "}", "[", "]", "::",
-  ];
-
-  if (ctx) {
-    ctx.clearRect(0, 0, size, size);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = "600 36px 'JetBrains Mono', ui-monospace, monospace";
-
-    for (let i = 0; i < grid * grid; i++) {
-      const col = i % grid;
-      const row = Math.floor(i / grid);
-      const cx = col * cellSize + cellSize * 0.5;
-      const cy = row * cellSize + cellSize * 0.5;
-      const glyph = glyphs[i % glyphs.length].slice(0, 1);
-
-      // Subtle bioluminescent halo baked into the glyph
-      ctx.shadowColor = "rgba(0, 255, 163, 0.85)";
-      ctx.shadowBlur = 10;
-      ctx.fillStyle = "#E2F8FF";
-      ctx.fillText(glyph, cx, cy);
-    }
-  }
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.needsUpdate = true;
-  texture.minFilter = THREE.LinearMipmapLinearFilter;
-  texture.magFilter = THREE.LinearFilter;
-  texture.generateMipmaps = true;
-  return texture;
-}
-
-const PARTICLE_COUNT = 1920;
-
-interface MatrixRainProps {
+interface SceneSharedRefs {
   scrollRef: React.MutableRefObject<number>;
   pointerRef: React.MutableRefObject<THREE.Vector2>;
   sceneModeRef: React.MutableRefObject<SceneMode>;
   reducedMotionRef: React.MutableRefObject<boolean>;
 }
 
-function createMatrixParticles() {
-  const rand = createSeededRandom(202604);
-  const x = new Float32Array(PARTICLE_COUNT);
-  const y = new Float32Array(PARTICLE_COUNT);
-  const z = new Float32Array(PARTICLE_COUNT);
-  const speed = new Float32Array(PARTICLE_COUNT);
-  const scale = new Float32Array(PARTICLE_COUNT);
-  const glyphIndex = new Float32Array(PARTICLE_COUNT);
-  const offsetX = new Float32Array(PARTICLE_COUNT);
-  const offsetY = new Float32Array(PARTICLE_COUNT);
-  const phase = new Float32Array(PARTICLE_COUNT);
-  const isAccent = new Uint8Array(PARTICLE_COUNT);
+const STAR_COUNT = 1480;
 
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
-    x[i] = (rand() - 0.5) * 34;
-    y[i] = (rand() - 0.5) * 24;
-    z[i] = -2 - rand() * 20;
-    speed[i] = 1.1 + rand() * 3.1;
-    scale[i] = 0.24 + rand() * 0.34;
-    glyphIndex[i] = Math.floor(rand() * 64);
-    phase[i] = rand() * Math.PI * 2;
-    isAccent[i] = rand() > 0.84 ? 1 : 0;
-  }
-
-  return {
-    x,
-    y,
-    z,
-    speed,
-    scale,
-    glyphIndex,
-    offsetX,
-    offsetY,
-    phase,
-    isAccent,
-  };
-}
-
-function VolumetricMatrixRain({
-  scrollRef,
-  pointerRef,
-  sceneModeRef,
-  reducedMotionRef,
-}: MatrixRainProps) {
-  const meshRef = useRef<THREE.InstancedMesh>(null);
-  const { viewport } = useThree();
-
-  const atlas = useMemo(() => createGlyphAtlasTexture(), []);
-
-  useEffect(() => {
-    return () => {
-      atlas.dispose();
-    };
-  }, [atlas]);
-
-  // Pre-allocate mutable particle state in a ref (zero GC & React-compiler safe)
-  const particlesRef = useRef<ReturnType<typeof createMatrixParticles> | null>(
-    null,
-  );
+/**
+ * 3D Deep Space Starfield & Floating Data Dust
+ */
+function DeepStarfield({ pointerRef, reducedMotionRef }: SceneSharedRefs) {
+  const pointsRef = useRef<THREE.Points>(null);
 
   const geometry = useMemo(() => {
-    const geom = new THREE.PlaneGeometry(1, 1);
-    const seedParticles = createMatrixParticles();
-    const glyphAttr = new THREE.InstancedBufferAttribute(
-      seedParticles.glyphIndex,
-      1,
-    );
-    geom.setAttribute("aGlyph", glyphAttr);
+    const rand = createSeededRandom(20261215);
+    const positions = new Float32Array(STAR_COUNT * 3);
+    const colors = new Float32Array(STAR_COUNT * 3);
+    const sizes = new Float32Array(STAR_COUNT);
+
+    const cWhite = new THREE.Color("#F1F5F9");
+    const cCyan = new THREE.Color("#00E5FF");
+    const cBlue = new THREE.Color("#3B82F6");
+    const cViolet = new THREE.Color("#A855F7");
+    const temp = new THREE.Color();
+
+    for (let i = 0; i < STAR_COUNT; i++) {
+      const radius = 10 + rand() * 34;
+      const theta = rand() * Math.PI * 2;
+      const phi = Math.acos(2 * rand() - 1);
+
+      positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+      positions[i * 3 + 1] = radius * Math.cos(phi) * 0.75;
+      positions[i * 3 + 2] = -4 - rand() * 28;
+
+      const pick = rand();
+      if (pick > 0.86) temp.copy(cCyan);
+      else if (pick > 0.7) temp.copy(cViolet);
+      else if (pick > 0.5) temp.copy(cBlue);
+      else temp.copy(cWhite);
+
+      colors[i * 3] = temp.r;
+      colors[i * 3 + 1] = temp.g;
+      colors[i * 3 + 2] = temp.b;
+      sizes[i] = 0.6 + rand() * 1.9;
+    }
+
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    geom.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
     return geom;
   }, []);
-
-  useEffect(() => {
-    if (particlesRef.current === null) {
-      particlesRef.current = createMatrixParticles();
-    }
-    return () => {
-      geometry.dispose();
-    };
-  }, [geometry]);
 
   const material = useMemo(() => {
     return new THREE.ShaderMaterial({
       uniforms: {
-        uAtlas: { value: atlas },
         uTime: { value: 0 },
-        uOpacity: { value: 0.78 },
-        uPrimaryColor: { value: new THREE.Color("#00FFA3") },
-        uSecondaryColor: { value: new THREE.Color("#00F0FF") },
-        uHeadColor: { value: new THREE.Color("#E2F8FF") },
       },
       vertexShader: /* glsl */ `
-        attribute float aGlyph;
-        varying vec2 vUv;
-        varying float vDepth;
-        varying float vGlyph;
+        attribute float aSize;
         varying vec3 vColor;
+        varying float vTwinkle;
+        uniform float uTime;
 
         void main() {
-          vUv = uv;
-          vGlyph = aGlyph;
-          #ifdef USE_INSTANCING_COLOR
-            vColor = instanceColor;
-          #else
-            vColor = vec3(0.0, 1.0, 0.64);
-          #endif
-
-          vec4 mvPosition = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
-          vDepth = -mvPosition.z;
+          vColor = color;
+          vTwinkle = 0.65 + 0.35 * sin(uTime * 1.4 + position.x * 1.7 + position.y * 2.1);
+          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = aSize * (28.0 / max(1.0, -mvPosition.z));
           gl_Position = projectionMatrix * mvPosition;
         }
       `,
       fragmentShader: /* glsl */ `
-        uniform sampler2D uAtlas;
-        uniform float uOpacity;
-        varying vec2 vUv;
-        varying float vDepth;
-        varying float vGlyph;
         varying vec3 vColor;
+        varying float vTwinkle;
 
         void main() {
-          float grid = 8.0;
-          float idx = floor(vGlyph + 0.5);
-          float col = mod(idx, grid);
-          float row = floor(idx / grid);
+          float d = length(gl_PointCoord - vec2(0.5));
+          if (d > 0.5) discard;
+          float alpha = smoothstep(0.5, 0.05, d) * vTwinkle * 0.85;
+          gl_FragColor = vec4(vColor, alpha);
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      vertexColors: true,
+      blending: THREE.AdditiveBlending,
+    });
+  }, []);
 
-          vec2 cellUv = (vUv + vec2(col, (grid - 1.0) - row)) / grid;
-          vec4 tex = texture2D(uAtlas, cellUv);
-          if (tex.a < 0.08) discard;
+  const materialRef = useRef<THREE.ShaderMaterial>(material);
 
-          // Depth-of-field atmospheric fade
-          float depthFade = smoothstep(26.0, 4.5, vDepth) * smoothstep(1.2, 3.8, vDepth);
-          float alpha = tex.a * depthFade * uOpacity;
+  useEffect(() => {
+    materialRef.current = material;
+    return () => {
+      geometry.dispose();
+      material.dispose();
+    };
+  }, [geometry, material]);
 
-          vec3 colOut = mix(vColor, vec3(0.886, 0.973, 1.0), tex.r * 0.35);
-          gl_FragColor = vec4(colOut * 1.15, alpha);
+  useFrame((state, rawDelta) => {
+    const delta = Math.min(rawDelta, 0.05);
+    const reduced = reducedMotionRef.current;
+    if (!reduced) {
+      materialRef.current.uniforms.uTime.value = state.clock.elapsedTime;
+    }
+    if (pointsRef.current && !reduced) {
+      pointsRef.current.rotation.y = THREE.MathUtils.lerp(
+        pointsRef.current.rotation.y,
+        state.clock.elapsedTime * 0.015 + pointerRef.current.x * 0.08,
+        delta * 2.0,
+      );
+      pointsRef.current.rotation.x = THREE.MathUtils.lerp(
+        pointsRef.current.rotation.x,
+        pointerRef.current.y * 0.05,
+        delta * 2.0,
+      );
+    }
+  });
+
+  return <points ref={pointsRef} geometry={geometry} material={material} />;
+}
+
+/**
+ * Identrics-Inspired Organic 3D Glowing Wireframe Neural Nebula + Luminous Core Orb
+ */
+function SentientNebulaWave({
+  scrollRef,
+  pointerRef,
+  sceneModeRef,
+  reducedMotionRef,
+}: SceneSharedRefs) {
+  const groupRef = useRef<THREE.Group>(null);
+  const coreMeshRef = useRef<THREE.Mesh>(null);
+
+  const nebulaGeometry = useMemo(() => {
+    // High-resolution icosahedron sculpted into an organic flowing wireframe cloud
+    return new THREE.IcosahedronGeometry(3.25, 22);
+  }, []);
+
+  const wireframeMaterial = useMemo(() => {
+    return new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0, 0) },
+        uOpacity: { value: 0.72 },
+        uSpread: { value: 0.0 },
+        uColorCyan: { value: new THREE.Color("#00E5FF") },
+        uColorBlue: { value: new THREE.Color("#3B82F6") },
+        uColorViolet: { value: new THREE.Color("#A855F7") },
+        uColorMagenta: { value: new THREE.Color("#D946EF") },
+      },
+      vertexShader: /* glsl */ `
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uSpread;
+        varying float vWave;
+        varying float vRadial;
+        varying vec3 vNormalDir;
+
+        void main() {
+          vec3 p = position;
+          float t = uTime * 0.42;
+
+          // Multi-octave organic trigonometric wave displacement
+          float n1 = sin(p.x * 1.15 + t) * cos(p.y * 1.05 - t * 0.85) * sin(p.z * 1.2 + t * 0.7);
+          float n2 = sin((p.x + p.z) * 1.85 - t * 1.1) * 0.42;
+          float n3 = cos(p.y * 2.4 + p.x * 0.9 + t * 0.6) * 0.25;
+
+          float disp = (n1 * 0.85 + n2 + n3) * (1.0 + uSpread * 0.55);
+
+          // Subtle cursor attraction/ripple
+          float mouseInfluence = sin(p.x * 0.8 + uMouse.x * 2.2) * cos(p.y * 0.8 + uMouse.y * 2.2) * 0.28;
+
+          vec3 displaced = p + normal * (disp + mouseInfluence);
+          // Stretch slightly horizontally like an organic nebula ribbon
+          displaced.x *= 1.38 + uSpread * 0.25;
+          displaced.y *= 0.86;
+          displaced.z *= 0.92;
+
+          vWave = clamp((disp + 1.1) * 0.48, 0.0, 1.0);
+          vRadial = clamp(length(displaced) / 5.2, 0.0, 1.0);
+          vNormalDir = normalize(normalMatrix * normal);
+
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform float uOpacity;
+        uniform vec3 uColorCyan;
+        uniform vec3 uColorBlue;
+        uniform vec3 uColorViolet;
+        uniform vec3 uColorMagenta;
+        varying float vWave;
+        varying float vRadial;
+        varying vec3 vNormalDir;
+
+        void main() {
+          // Iridescent Cyan -> Electric Blue -> Neural Violet -> Magenta ramp
+          vec3 c1 = mix(uColorCyan, uColorBlue, smoothstep(0.05, 0.45, vWave));
+          vec3 c2 = mix(c1, uColorViolet, smoothstep(0.42, 0.78, vWave));
+          vec3 finalCol = mix(c2, uColorMagenta, smoothstep(0.75, 1.0, vWave));
+
+          float fresnel = pow(1.0 - abs(vNormalDir.z), 1.4);
+          float alpha = uOpacity * (0.28 + 0.58 * fresnel + 0.22 * vWave);
+
+          gl_FragColor = vec4(finalCol * 1.15, clamp(alpha, 0.0, 0.92));
+        }
+      `,
+      wireframe: true,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+  }, []);
+
+  const coreHaloMaterial = useMemo(() => {
+    return new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uIntensity: { value: 1.0 },
+      },
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform float uTime;
+        uniform float uIntensity;
+        varying vec2 vUv;
+
+        void main() {
+          float d = length(vUv - vec2(0.5)) * 2.0;
+          if (d > 1.0) discard;
+
+          float pulse = 0.92 + 0.08 * sin(uTime * 1.8);
+          float core = exp(-d * d * 11.0);
+          float midGlow = exp(-d * d * 3.4);
+          float outerHalo = smoothstep(1.0, 0.0, d) * 0.28;
+
+          vec3 warmCore = vec3(0.996, 0.953, 0.78);   // #FEF3C7
+          vec3 cyanMid = vec3(0.0, 0.898, 1.0);      // #00E5FF
+          vec3 violetEdge = vec3(0.659, 0.333, 0.969); // #A855F7
+
+          vec3 col = warmCore * core * 1.45 + cyanMid * midGlow * 0.65 + violetEdge * outerHalo * 0.45;
+          float alpha = clamp((core + midGlow * 0.6 + outerHalo) * pulse * uIntensity, 0.0, 1.0);
+          gl_FragColor = vec4(col, alpha);
         }
       `,
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
-  }, [atlas]);
-
-  const materialRef = useRef<THREE.ShaderMaterial>(material);
-  useEffect(() => {
-    materialRef.current = material;
-    return () => {
-      material.dispose();
-    };
-  }, [material]);
-
-  // Initialize instance colors once
-  useEffect(() => {
-    const mesh = meshRef.current;
-    const particles = particlesRef.current;
-    if (!mesh || !particles) return;
-    const emerald = new THREE.Color("#00FFA3");
-    const cyan = new THREE.Color("#00F0FF");
-    const ice = new THREE.Color("#A8FFE2");
-    const temp = new THREE.Color();
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      if (particles.isAccent[i]) {
-        temp.copy(cyan);
-      } else if (i % 17 === 0) {
-        temp.copy(ice);
-      } else {
-        temp.copy(emerald);
-      }
-      mesh.setColorAt(i, temp);
-    }
-    if (mesh.instanceColor) {
-      mesh.instanceColor.needsUpdate = true;
-    }
   }, []);
 
-  const dummyRef = useRef(new THREE.Object3D());
-  const opacityRef = useRef(0.78);
+  const wireMatRef = useRef(wireframeMaterial);
+  const haloMatRef = useRef(coreHaloMaterial);
+
+  useEffect(() => {
+    wireMatRef.current = wireframeMaterial;
+    haloMatRef.current = coreHaloMaterial;
+    return () => {
+      nebulaGeometry.dispose();
+      wireframeMaterial.dispose();
+      coreHaloMaterial.dispose();
+    };
+  }, [nebulaGeometry, wireframeMaterial, coreHaloMaterial]);
 
   useFrame((state, rawDelta) => {
-    const mesh = meshRef.current;
-    const particles = particlesRef.current;
-    const shaderMat = materialRef.current;
-    if (!mesh || !particles || !shaderMat) return;
-
     const delta = Math.min(rawDelta, 0.05);
     const reduced = reducedMotionRef.current;
     const scroll = scrollRef.current;
     const mode = sceneModeRef.current;
     const time = state.clock.elapsedTime;
 
-    // Emphasize matrix rain in matrix mode & near top; soften gently in neural mode
+    const wireMat = wireMatRef.current;
+    const haloMat = haloMatRef.current;
+
+    if (!reduced) {
+      wireMat.uniforms.uTime.value = time;
+      haloMat.uniforms.uTime.value = time;
+    }
+
+    wireMat.uniforms.uMouse.value.lerp(pointerRef.current, delta * 3.2);
+
+    const targetSpread =
+      mode === "neural"
+        ? 0.95
+        : THREE.MathUtils.clamp(scroll * 1.25, 0, 1);
+    wireMat.uniforms.uSpread.value = THREE.MathUtils.lerp(
+      wireMat.uniforms.uSpread.value,
+      targetSpread,
+      delta * 2.8,
+    );
+
     const targetOpacity =
       mode === "neural"
         ? 0.24
-        : THREE.MathUtils.lerp(
-            0.82,
-            0.34,
-            THREE.MathUtils.clamp(scroll * 1.15, 0, 1),
-          );
-    opacityRef.current = THREE.MathUtils.lerp(
-      opacityRef.current,
+        : THREE.MathUtils.lerp(0.76, 0.28, THREE.MathUtils.clamp(scroll * 1.1, 0, 1));
+    wireMat.uniforms.uOpacity.value = THREE.MathUtils.lerp(
+      wireMat.uniforms.uOpacity.value,
       targetOpacity,
-      delta * 3.5,
+      delta * 3.0,
     );
-    shaderMat.uniforms.uOpacity.value = opacityRef.current;
-    shaderMat.uniforms.uTime.value = time;
 
-    // Convert normalized pointer to approximate world plane for fluid repulsion
-    const pointerWorldX = pointerRef.current.x * (viewport.width * 0.85);
-    const pointerWorldY = pointerRef.current.y * (viewport.height * 0.85);
-    const repulsionRadiusSq = 18.0;
+    const targetHalo =
+      mode === "neural"
+        ? 0.35
+        : THREE.MathUtils.lerp(0.95, 0.35, THREE.MathUtils.clamp(scroll * 1.2, 0, 1));
+    haloMat.uniforms.uIntensity.value = THREE.MathUtils.lerp(
+      haloMat.uniforms.uIntensity.value,
+      targetHalo,
+      delta * 3.0,
+    );
 
-    const { x, y, z, speed, scale, offsetX, offsetY, phase } = particles;
-    const dummy = dummyRef.current;
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
+    if (groupRef.current) {
       if (!reduced) {
-        y[i] -= speed[i] * delta * (mode === "neural" ? 0.5 : 1.0);
-        if (y[i] < -12.5) {
-          y[i] = 12.5;
-        }
-
-        // Cursor fluid repulsion scaled by proximity
-        const dx = x[i] + offsetX[i] - pointerWorldX;
-        const dy = y[i] + offsetY[i] - pointerWorldY;
-        const distSq = dx * dx + dy * dy;
-
-        if (distSq < repulsionRadiusSq && distSq > 0.0001) {
-          const dist = Math.sqrt(distSq);
-          const force = (1 - dist / Math.sqrt(repulsionRadiusSq)) * 3.6;
-          offsetX[i] += (dx / dist) * force * delta * 6.0;
-          offsetY[i] += (dy / dist) * force * delta * 6.0;
-        }
-
-        // Elastic spring back
-        offsetX[i] = THREE.MathUtils.lerp(offsetX[i], 0, delta * 2.6);
-        offsetY[i] = THREE.MathUtils.lerp(offsetY[i], 0, delta * 2.6);
+        groupRef.current.rotation.y =
+          time * 0.065 + pointerRef.current.x * 0.25 + scroll * 0.6;
+        groupRef.current.rotation.x =
+          Math.sin(time * 0.14) * 0.08 + pointerRef.current.y * 0.16;
       }
-
-      const driftX = reduced ? 0 : Math.sin(time * 0.45 + phase[i]) * 0.08;
-      dummy.position.set(x[i] + offsetX[i] + driftX, y[i] + offsetY[i], z[i]);
-      const s = scale[i];
-      dummy.scale.set(s, s, 1);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
+      groupRef.current.position.y = THREE.MathUtils.lerp(
+        groupRef.current.position.y,
+        0.15 - scroll * 1.8,
+        delta * 2.5,
+      );
+      groupRef.current.position.z = THREE.MathUtils.lerp(
+        groupRef.current.position.z,
+        mode === "neural" ? -5.6 : -2.6 - scroll * 2.4,
+        delta * 2.5,
+      );
     }
 
-    mesh.instanceMatrix.needsUpdate = true;
+    if (coreMeshRef.current) {
+      coreMeshRef.current.lookAt(state.camera.position);
+    }
   });
 
   return (
-    <instancedMesh
-      ref={meshRef}
-      args={[geometry, material, PARTICLE_COUNT]}
-      frustumCulled={false}
-    />
+    <group ref={groupRef} position={[0, 0.15, -2.6]}>
+      <mesh geometry={nebulaGeometry} material={wireframeMaterial} />
+      <mesh ref={coreMeshRef} position={[0, 0, 0.15]}>
+        <planeGeometry args={[4.4, 4.4]} />
+        <primitive object={coreHaloMaterial} attach="material" />
+      </mesh>
+    </group>
   );
-}
-
-interface NeuralTopologyProps {
-  scrollRef: React.MutableRefObject<number>;
-  pointerRef: React.MutableRefObject<THREE.Vector2>;
-  sceneModeRef: React.MutableRefObject<SceneMode>;
-  reducedMotionRef: React.MutableRefObject<boolean>;
 }
 
 interface PulseEdge {
@@ -353,15 +375,18 @@ interface PulseEdge {
   offset: number;
 }
 
-const NODE_COUNT = 54;
-const PULSE_COUNT = 68;
+const NODE_COUNT = 56;
+const PULSE_COUNT = 72;
 
+/**
+ * Scroll-Driven Interconnected 3D Neural Network Graph
+ */
 function NeuralTopologyGraph({
   scrollRef,
   pointerRef,
   sceneModeRef,
   reducedMotionRef,
-}: NeuralTopologyProps) {
+}: SceneSharedRefs) {
   const groupRef = useRef<THREE.Group>(null);
   const nodesRef = useRef<THREE.InstancedMesh>(null);
   const pulsesRef = useRef<THREE.InstancedMesh>(null);
@@ -373,14 +398,13 @@ function NeuralTopologyGraph({
     const rand = createSeededRandom(900142);
     const pts: THREE.Vector3[] = [];
 
-    // Layered 3D Fibonacci-like neural shell with organic variance
     for (let i = 0; i < NODE_COUNT; i++) {
       const phi = Math.acos(1 - (2 * (i + 0.5)) / NODE_COUNT);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const radius = 3.1 + (rand() - 0.5) * 1.9;
+      const radius = 3.2 + (rand() - 0.5) * 1.9;
       pts.push(
         new THREE.Vector3(
-          radius * Math.sin(phi) * Math.cos(theta) * 1.35,
+          radius * Math.sin(phi) * Math.cos(theta) * 1.4,
           radius * Math.cos(phi) * 0.95,
           radius * Math.sin(phi) * Math.sin(theta) * 1.15,
         ),
@@ -403,11 +427,11 @@ function NeuralTopologyGraph({
             pts[j].y,
             pts[j].z,
           );
-          if (edges.length < PULSE_COUNT && rand() > 0.35) {
+          if (edges.length < PULSE_COUNT && rand() > 0.32) {
             edges.push({
               a: pts[i],
               b: pts[j],
-              speed: 0.25 + rand() * 0.55,
+              speed: 0.24 + rand() * 0.52,
               offset: rand(),
             });
           }
@@ -421,11 +445,7 @@ function NeuralTopologyGraph({
       new THREE.Float32BufferAttribute(segments, 3),
     );
 
-    return {
-      nodes: pts,
-      lineGeometry: lineGeom,
-      pulseEdges: edges,
-    };
+    return { nodes: pts, lineGeometry: lineGeom, pulseEdges: edges };
   }, []);
 
   useEffect(() => {
@@ -434,36 +454,35 @@ function NeuralTopologyGraph({
     };
   }, [lineGeometry]);
 
-  const dummy = useMemo(() => new THREE.Object3D(), []);
-  const tempVec = useMemo(() => new THREE.Vector3(), []);
+  const dummyRef = useRef(new THREE.Object3D());
+  const tempVecRef = useRef(new THREE.Vector3());
 
   useEffect(() => {
     const mesh = nodesRef.current;
     if (!mesh) return;
-    const emerald = new THREE.Color("#00FFA3");
-    const cyan = new THREE.Color("#00F0FF");
-    const amber = new THREE.Color("#FFB020");
+    const cyan = new THREE.Color("#00E5FF");
+    const blue = new THREE.Color("#3B82F6");
+    const violet = new THREE.Color("#A855F7");
+    const core = new THREE.Color("#FDE68A");
+    const dummy = dummyRef.current;
 
     for (let i = 0; i < nodes.length; i++) {
       dummy.position.copy(nodes[i]);
-      const s = i % 7 === 0 ? 1.55 : 0.95;
+      const s = i % 8 === 0 ? 1.5 : 0.95;
       dummy.scale.setScalar(s);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
 
-      if (i % 11 === 0) {
-        mesh.setColorAt(i, amber);
-      } else if (i % 3 === 0) {
-        mesh.setColorAt(i, cyan);
-      } else {
-        mesh.setColorAt(i, emerald);
-      }
+      if (i % 13 === 0) mesh.setColorAt(i, core);
+      else if (i % 3 === 0) mesh.setColorAt(i, violet);
+      else if (i % 2 === 0) mesh.setColorAt(i, cyan);
+      else mesh.setColorAt(i, blue);
     }
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-  }, [nodes, dummy]);
+  }, [nodes]);
 
-  const intensityRef = useRef(0.32);
+  const intensityRef = useRef(0.25);
 
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
@@ -472,11 +491,10 @@ function NeuralTopologyGraph({
     const mode = sceneModeRef.current;
     const time = state.clock.elapsedTime;
 
-    // Illuminate & expand neural topology as user scrolls or selects `mode neural`
     const targetIntensity =
       mode === "neural"
         ? 1.0
-        : THREE.MathUtils.clamp(0.24 + scroll * 0.85, 0.24, 0.95);
+        : THREE.MathUtils.clamp(0.18 + scroll * 0.9, 0.18, 0.96);
     intensityRef.current = THREE.MathUtils.lerp(
       intensityRef.current,
       targetIntensity,
@@ -485,18 +503,15 @@ function NeuralTopologyGraph({
 
     const k = intensityRef.current;
 
-    if (lineMatRef.current) {
-      lineMatRef.current.opacity = 0.09 + k * 0.28;
-    }
-    if (nodeMatRef.current) {
-      nodeMatRef.current.opacity = 0.25 + k * 0.7;
-    }
-    if (pulseMatRef.current) {
-      pulseMatRef.current.opacity = 0.2 + k * 0.8;
-    }
+    if (lineMatRef.current) lineMatRef.current.opacity = 0.06 + k * 0.28;
+    if (nodeMatRef.current) nodeMatRef.current.opacity = 0.18 + k * 0.74;
+    if (pulseMatRef.current) pulseMatRef.current.opacity = 0.16 + k * 0.82;
+
+    const tempVec = tempVecRef.current;
+    const dummy = dummyRef.current;
 
     if (groupRef.current) {
-      const targetScale = 0.82 + k * 0.38;
+      const targetScale = 0.8 + k * 0.4;
       groupRef.current.scale.lerp(
         tempVec.set(targetScale, targetScale, targetScale),
         delta * 2.5,
@@ -504,18 +519,17 @@ function NeuralTopologyGraph({
 
       if (!reduced) {
         groupRef.current.rotation.y =
-          time * 0.1 + scroll * 1.4 + pointerRef.current.x * 0.32;
+          time * 0.09 + scroll * 1.45 + pointerRef.current.x * 0.3;
         groupRef.current.rotation.x =
-          Math.sin(time * 0.18) * 0.08 + pointerRef.current.y * 0.22;
+          Math.sin(time * 0.16) * 0.07 + pointerRef.current.y * 0.2;
       }
       groupRef.current.position.z = THREE.MathUtils.lerp(
         groupRef.current.position.z,
-        mode === "neural" ? -3.4 : -5.8 + scroll * 2.1,
+        mode === "neural" ? -3.0 : -6.2 + scroll * 2.5,
         delta * 2.5,
       );
     }
 
-    // Animate synaptic data pulses traveling along edges
     const pulses = pulsesRef.current;
     if (pulses && pulseEdges.length > 0) {
       for (let i = 0; i < pulseEdges.length; i++) {
@@ -525,7 +539,8 @@ function NeuralTopologyGraph({
           : (time * edge.speed + edge.offset) % 1;
         tempVec.lerpVectors(edge.a, edge.b, t);
         dummy.position.copy(tempVec);
-        const pulseScale = (0.7 + Math.sin(t * Math.PI) * 0.9) * (0.6 + k * 0.6);
+        const pulseScale =
+          (0.65 + Math.sin(t * Math.PI) * 0.9) * (0.55 + k * 0.65);
         dummy.scale.setScalar(pulseScale);
         dummy.updateMatrix();
         pulses.setMatrixAt(i, dummy.matrix);
@@ -535,13 +550,13 @@ function NeuralTopologyGraph({
   });
 
   return (
-    <group ref={groupRef} position={[0, 0, -5.8]}>
+    <group ref={groupRef} position={[0, 0, -6.2]}>
       <lineSegments geometry={lineGeometry}>
         <lineBasicMaterial
           ref={lineMatRef}
-          color="#00F0FF"
+          color="#60A5FA"
           transparent
-          opacity={0.18}
+          opacity={0.16}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
         />
@@ -551,12 +566,12 @@ function NeuralTopologyGraph({
         ref={nodesRef}
         args={[undefined, undefined, nodes.length]}
       >
-        <icosahedronGeometry args={[0.075, 1]} />
+        <icosahedronGeometry args={[0.072, 1]} />
         <meshBasicMaterial
           ref={nodeMatRef}
           color="#ffffff"
           transparent
-          opacity={0.6}
+          opacity={0.55}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
         />
@@ -566,10 +581,10 @@ function NeuralTopologyGraph({
         ref={pulsesRef}
         args={[undefined, undefined, Math.max(1, pulseEdges.length)]}
       >
-        <sphereGeometry args={[0.045, 8, 8]} />
+        <sphereGeometry args={[0.044, 8, 8]} />
         <meshBasicMaterial
           ref={pulseMatRef}
-          color="#E2F8FF"
+          color="#E0F2FE"
           transparent
           opacity={0.75}
           blending={THREE.AdditiveBlending}
@@ -584,12 +599,8 @@ function CameraRig({
   scrollRef,
   pointerRef,
   reducedMotionRef,
-}: {
-  scrollRef: React.MutableRefObject<number>;
-  pointerRef: React.MutableRefObject<THREE.Vector2>;
-  reducedMotionRef: React.MutableRefObject<boolean>;
-}) {
-  const target = useMemo(() => new THREE.Vector3(), []);
+}: SceneSharedRefs) {
+  const targetRef = useRef(new THREE.Vector3());
 
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
@@ -597,13 +608,9 @@ function CameraRig({
     const px = reducedMotionRef.current ? 0 : pointerRef.current.x;
     const py = reducedMotionRef.current ? 0 : pointerRef.current.y;
 
-    target.set(
-      px * 0.95,
-      py * 0.55 - scroll * 1.15,
-      8.5 - scroll * 2.4,
-    );
-    state.camera.position.lerp(target, delta * 3.0);
-    state.camera.lookAt(0, -scroll * 0.5, -5.5);
+    targetRef.current.set(px * 0.85, py * 0.45 - scroll * 1.0, 8.6 - scroll * 2.2);
+    state.camera.position.lerp(targetRef.current, delta * 3.0);
+    state.camera.lookAt(0, -scroll * 0.45, -4.5);
   });
 
   return null;
@@ -654,16 +661,16 @@ export default function SentientMatrixScene() {
     return (
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#030507]"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#04060E]"
       >
         <div
-          className="absolute inset-0 opacity-60"
+          className="absolute inset-0 opacity-75"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 22% 18%, rgba(0, 255, 163, 0.12), transparent 45%), radial-gradient(circle at 80% 72%, rgba(0, 240, 255, 0.1), transparent 45%)",
+              "radial-gradient(circle at 26% 22%, rgba(59, 130, 246, 0.16), transparent 46%), radial-gradient(circle at 76% 68%, rgba(168, 85, 247, 0.16), transparent 48%), radial-gradient(circle at 52% 42%, rgba(0, 229, 255, 0.08), transparent 36%)",
           }}
         />
-        <div className="cyber-grid-fallback absolute inset-0 opacity-25" />
+        <div className="space-grid-fallback absolute inset-0 opacity-30" />
       </div>
     );
   }
@@ -671,18 +678,18 @@ export default function SentientMatrixScene() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 bg-[#030507]"
+      className="pointer-events-none fixed inset-0 -z-10 bg-[#04060E]"
     >
       <Canvas
         dpr={[1, 2]}
-        camera={{ position: [0, 0, 8.5], fov: 52, near: 0.1, far: 60 }}
+        camera={{ position: [0, 0, 8.6], fov: 50, near: 0.1, far: 65 }}
         gl={{
           antialias: true,
           alpha: false,
           powerPreference: "high-performance",
         }}
         onCreated={({ gl }) => {
-          gl.setClearColor("#030507", 1);
+          gl.setClearColor("#04060E", 1);
           const canvas = gl.domElement;
           const handleLost = (e: Event) => {
             e.preventDefault();
@@ -699,13 +706,20 @@ export default function SentientMatrixScene() {
           );
         }}
       >
-        <fog attach="fog" args={["#030507", 9, 28]} />
+        <fog attach="fog" args={["#04060E", 11, 34]} />
         <CameraRig
           scrollRef={scrollRef}
           pointerRef={pointerRef}
+          sceneModeRef={sceneModeRef}
           reducedMotionRef={reducedMotionRef}
         />
-        <VolumetricMatrixRain
+        <DeepStarfield
+          scrollRef={scrollRef}
+          pointerRef={pointerRef}
+          sceneModeRef={sceneModeRef}
+          reducedMotionRef={reducedMotionRef}
+        />
+        <SentientNebulaWave
           scrollRef={scrollRef}
           pointerRef={pointerRef}
           sceneModeRef={sceneModeRef}
@@ -718,12 +732,12 @@ export default function SentientMatrixScene() {
           reducedMotionRef={reducedMotionRef}
         />
       </Canvas>
-      {/* Subtle radial vignette for foreground HUD legibility */}
+      {/* Subtle deep-space vignette */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at center, transparent 38%, rgba(3, 5, 7, 0.78) 100%)",
+            "radial-gradient(ellipse at center, transparent 34%, rgba(4, 6, 14, 0.82) 100%)",
         }}
       />
     </div>

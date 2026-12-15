@@ -11,52 +11,52 @@ export function CoreSpecsSection() {
         {/* Section Header */}
         <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs tracking-widest text-[#00FFA3]">
+            <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
               01 // CORE.SPECS
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#E2F8FF] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F1F5F9] sm:text-4xl">
               Technical Capabilities &amp; Education
             </h2>
           </div>
-          <p className="font-mono text-xs text-[#8FB4C2]">
-            {PROFILE.skillCategories.length} ENGINEERING DOMAINS
+          <p className="font-mono text-xs text-[#94A3B8]">
+            0{PROFILE.skillCategories.length} ENGINEERING DOMAINS
           </p>
         </div>
 
         {/* Education Card */}
-        <div className="mb-8 rounded-2xl border border-[rgba(0,255,163,0.28)] bg-[rgba(7,13,18,0.78)] p-6 shadow-[0_0_40px_rgba(0,255,163,0.06)] backdrop-blur-md sm:p-8">
+        <div className="mb-8 rounded-2xl border border-[rgba(56,189,248,0.26)] bg-[rgba(10,15,32,0.68)] p-6 shadow-[0_0_40px_rgba(59,130,246,0.08)] backdrop-blur-xl sm:p-8">
           {PROFILE.education.map((edu) => (
             <div
               key={edu.id}
               className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[rgba(0,255,163,0.3)] bg-[rgba(0,255,163,0.1)] text-[#00FFA3]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[rgba(0,229,255,0.3)] bg-[rgba(59,130,246,0.14)] text-[#00E5FF]">
                   <GraduationCap className="h-6 w-6" />
                 </div>
                 <div>
-                  <span className="font-mono text-[11px] tracking-widest text-[#00F0FF]">
+                  <span className="font-mono text-[11px] tracking-widest text-[#A855F7]">
                     EDUCATION // ACADEMIC FOUNDATION
                   </span>
-                  <h3 className="mt-1.5 font-display text-xl font-semibold text-[#E2F8FF] sm:text-2xl">
+                  <h3 className="mt-1.5 font-display text-xl font-semibold text-[#F1F5F9] sm:text-2xl">
                     {edu.degree}
                   </h3>
-                  <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[#B6D4DF] sm:text-base">
+                  <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[#CBD5E1] sm:text-base">
                     <span>{edu.institution}</span>
-                    <span className="text-[rgba(226,248,255,0.3)]">·</span>
-                    <span className="inline-flex items-center gap-1 text-[#8FB4C2]">
-                      <MapPin className="h-3.5 w-3.5 text-[#00FFA3]" />
+                    <span className="text-[rgba(241,245,249,0.28)]">·</span>
+                    <span className="inline-flex items-center gap-1 text-[#94A3B8]">
+                      <MapPin className="h-3.5 w-3.5 text-[#00E5FF]" />
                       {edu.location}
                     </span>
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[rgba(0,255,163,0.2)] bg-[rgba(3,5,7,0.65)] px-4 py-3 font-mono text-xs text-[#8FB4C2] sm:text-right">
-                <div className="text-[10px] tracking-widest text-[#00FFA3]">
+              <div className="rounded-xl border border-[rgba(56,189,248,0.22)] bg-[rgba(4,6,14,0.68)] px-4 py-3 font-mono text-xs text-[#94A3B8] sm:text-right">
+                <div className="text-[10px] tracking-widest text-[#00E5FF]">
                   GRADUATED
                 </div>
-                <div className="mt-1 text-base font-semibold text-[#E2F8FF]">
+                <div className="mt-1 text-base font-semibold text-[#F1F5F9]">
                   {edu.graduationYear}
                 </div>
               </div>
@@ -69,7 +69,7 @@ export function CoreSpecsSection() {
           {PROFILE.skillCategories.map((category, idx) => (
             <div
               key={category.id}
-              className={`group relative overflow-hidden rounded-2xl border border-[rgba(0,255,163,0.18)] bg-[rgba(7,13,18,0.76)] p-6 backdrop-blur-md transition-all hover:border-[rgba(0,255,163,0.42)] ${
+              className={`group relative overflow-hidden rounded-2xl border border-[rgba(56,189,248,0.2)] bg-[rgba(10,15,32,0.68)] p-6 backdrop-blur-xl transition-all hover:border-[rgba(168,85,247,0.45)] hover:shadow-[0_0_28px_rgba(168,85,247,0.12)] ${
                 idx === PROFILE.skillCategories.length - 1
                   ? "md:col-span-2 lg:col-span-3"
                   : ""
@@ -77,17 +77,17 @@ export function CoreSpecsSection() {
             >
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Layers className="h-4 w-4 text-[#00F0FF]" />
-                  <span className="font-mono text-xs tracking-widest text-[#8FB4C2]">
+                  <Layers className="h-4 w-4 text-[#00E5FF]" />
+                  <span className="font-mono text-xs tracking-widest text-[#94A3B8]">
                     {category.code}
                   </span>
                 </div>
-                <span className="font-mono text-[10px] tracking-wider text-[#00FFA3]">
+                <span className="font-mono text-[10px] tracking-wider text-[#A855F7]">
                   {category.items.length} ITEMS
                 </span>
               </div>
 
-              <h3 className="font-display text-lg font-semibold text-[#E2F8FF]">
+              <h3 className="font-display text-lg font-semibold text-[#F1F5F9]">
                 {category.label}
               </h3>
 
@@ -95,7 +95,7 @@ export function CoreSpecsSection() {
                 {category.items.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-md border border-[rgba(0,255,163,0.2)] bg-[rgba(0,255,163,0.06)] px-3 py-1 font-mono text-xs text-[#D6EFF7] transition-colors hover:border-[#00FFA3] hover:text-[#00FFA3]"
+                    className="rounded-md border border-[rgba(56,189,248,0.2)] bg-[rgba(59,130,246,0.08)] px-3 py-1 font-mono text-xs text-[#E2E8F0] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF]"
                   >
                     {skill}
                   </span>

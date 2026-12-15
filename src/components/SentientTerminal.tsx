@@ -21,7 +21,7 @@ const QUICK_COMMANDS = [
   "socials",
   "contact",
   "mode neural",
-  "mode matrix",
+  "mode nebula",
 ];
 
 function evaluateCommand(
@@ -45,13 +45,13 @@ function evaluateCommand(
         "AVAILABLE SENTIENT_MATRIX COMMANDS:",
         "  whoami        — Engineer profile, headline & location",
         "  skills        — 7 technical capability categories",
-        "  projects      — 4 selected engineering case studies & links",
+        "  projects      — 4 interconnected engineering case studies & links",
         "  experience    — Work history & progression at Tech Things Ltd",
         "  education     — Academic credentials",
         "  socials       — Verified GitHub, LinkedIn & X profiles",
         "  contact       — Direct email & phone uplink",
-        "  mode matrix   — Shift 3D WebGL field to Volumetric Code Matrix",
-        "  mode neural   — Shift 3D WebGL field to Neural Topology Graph",
+        "  mode nebula   — Shift 3D WebGL field to Iridescent Wireframe Nebula",
+        "  mode neural   — Shift 3D WebGL field to Interconnected Neural Graph",
         "  clear         — Clear terminal buffer",
       ],
     };
@@ -135,13 +135,13 @@ function evaluateCommand(
     };
   }
 
-  if (cmd === "mode matrix") {
+  if (cmd === "mode matrix" || cmd === "mode nebula") {
     setSceneMode("matrix");
     return {
       kind: "system",
       lines: [
         "3D_ENGINE >> Re-calibrating viewport...",
-        "ACTIVE_MODE: MATRIX (Volumetric GPU-instanced code rain emphasized).",
+        "ACTIVE_MODE: NEBULA (Iridescent wireframe wave & luminous core orb emphasized).",
       ],
     };
   }
@@ -152,7 +152,7 @@ function evaluateCommand(
       kind: "system",
       lines: [
         "3D_ENGINE >> Illuminating synaptic graph...",
-        "ACTIVE_MODE: NEURAL (54-node 3D neural topology & data pulses emphasized).",
+        "ACTIVE_MODE: NEURAL (56-node 3D neural topology & data pulses emphasized).",
       ],
     };
   }
@@ -178,7 +178,7 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
       lines: [
         "ODO.SYS SENTIENT TERMINAL v2.6 — 100% CLIENT-SIDE DETERMINISTIC SHELL",
         `CONNECTED NODE: ${PROFILE.identity.name.toUpperCase()} (${PROFILE.identity.headline})`,
-        'Type "help" for commands, or try "projects", "skills", "mode neural", or "mode matrix".',
+        'Type "help" for commands, or try "projects", "skills", "mode neural", or "mode nebula".',
       ],
     },
   ]);
@@ -247,21 +247,21 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[rgba(0,255,163,0.28)] bg-[rgba(4,9,13,0.9)] shadow-[0_0_50px_rgba(0,255,163,0.08)] backdrop-blur-xl">
+    <div className="overflow-hidden rounded-2xl border border-[rgba(56,189,248,0.28)] bg-[rgba(8,12,26,0.88)] shadow-[0_0_50px_rgba(59,130,246,0.12)] backdrop-blur-xl">
       {/* Terminal Chrome */}
-      <div className="flex items-center justify-between border-b border-[rgba(0,255,163,0.16)] bg-[rgba(7,13,18,0.9)] px-4 py-3 font-mono text-xs">
-        <div className="flex items-center gap-2 text-[#00FFA3]">
+      <div className="flex items-center justify-between border-b border-[rgba(56,189,248,0.18)] bg-[rgba(10,15,32,0.92)] px-4 py-3 font-mono text-xs">
+        <div className="flex items-center gap-2 text-[#00E5FF]">
           <TerminalIcon className="h-4 w-4" />
           <span>okullo@sentient-matrix:~</span>
         </div>
-        <div className="flex items-center gap-3 text-[11px] text-[#8FB4C2]">
-          <span>MODE: {sceneMode.toUpperCase()}</span>
-          <span className="h-2 w-2 rounded-full bg-[#00FFA3]" />
+        <div className="flex items-center gap-3 text-[11px] text-[#94A3B8]">
+          <span>MODE: {sceneMode === "matrix" ? "NEBULA" : "NEURAL"}</span>
+          <span className="h-2 w-2 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]" />
         </div>
       </div>
 
       {/* Quick Command Chips */}
-      <div className="flex flex-wrap gap-1.5 border-b border-[rgba(0,255,163,0.1)] bg-[rgba(3,5,7,0.65)] px-4 py-2.5">
+      <div className="flex flex-wrap gap-1.5 border-b border-[rgba(56,189,248,0.12)] bg-[rgba(4,6,14,0.68)] px-4 py-2.5">
         {QUICK_COMMANDS.map((cmd) => (
           <button
             key={cmd}
@@ -270,7 +270,7 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
               runCommand(cmd);
               inputRef.current?.focus();
             }}
-            className="rounded border border-[rgba(0,255,163,0.18)] bg-[rgba(7,13,18,0.8)] px-2.5 py-1 font-mono text-[11px] text-[#9BE8F5] transition-colors hover:border-[#00FFA3] hover:text-[#00FFA3]"
+            className="rounded border border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.82)] px-2.5 py-1 font-mono text-[11px] text-[#BAE6FD] transition-colors hover:border-[#A855F7] hover:text-[#E9D5FF]"
           >
             {cmd}
           </button>
@@ -288,18 +288,18 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
         {entries.map((entry) => (
           <div key={entry.id} className="mb-3">
             {entry.kind === "input" ? (
-              <div className="flex items-center gap-2 text-[#E2F8FF]">
-                <span className="text-[#00FFA3]">$</span>
+              <div className="flex items-center gap-2 text-[#F1F5F9]">
+                <span className="text-[#A855F7]">$</span>
                 <span>{entry.lines[0]}</span>
               </div>
             ) : (
               <div
                 className={
                   entry.kind === "system"
-                    ? "text-[#00F0FF]"
+                    ? "text-[#00E5FF]"
                     : entry.kind === "warn"
-                      ? "text-[#FFB020]"
-                      : "text-[#B6D4DF]"
+                      ? "text-[#FDE68A]"
+                      : "text-[#CBD5E1]"
                 }
               >
                 {entry.lines.map((line, idx) => (
@@ -316,9 +316,9 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
       {/* Command Input */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 border-t border-[rgba(0,255,163,0.16)] bg-[rgba(3,5,7,0.85)] px-4 py-3 font-mono text-xs sm:text-sm"
+        className="flex items-center gap-2 border-t border-[rgba(56,189,248,0.18)] bg-[rgba(4,6,14,0.88)] px-4 py-3 font-mono text-xs sm:text-sm"
       >
-        <span className="text-[#00FFA3]">$</span>
+        <span className="text-[#00E5FF]">$</span>
         <input
           ref={inputRef}
           type="text"
@@ -329,12 +329,12 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
           aria-label="Sentient terminal command input"
           autoComplete="off"
           spellCheck={false}
-          className="w-full bg-transparent text-[#E2F8FF] placeholder-[#5B7A88] focus:outline-none"
+          className="w-full bg-transparent text-[#F1F5F9] placeholder-[#64748B] focus:outline-none"
         />
         <button
           type="submit"
           aria-label="Run command"
-          className="inline-flex items-center gap-1 rounded border border-[rgba(0,255,163,0.3)] bg-[rgba(0,255,163,0.1)] px-2.5 py-1 text-[11px] text-[#00FFA3] transition-colors hover:bg-[rgba(0,255,163,0.2)]"
+          className="inline-flex items-center gap-1 rounded border border-[rgba(59,130,246,0.4)] bg-[rgba(59,130,246,0.16)] px-2.5 py-1 text-[11px] text-[#00E5FF] transition-colors hover:border-[#A855F7] hover:bg-[rgba(168,85,247,0.2)] hover:text-[#F1F5F9]"
         >
           <span>RUN</span>
           <CornerDownLeft className="h-3 w-3" />
@@ -350,14 +350,14 @@ export function TerminalSection() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs tracking-widest text-[#00FFA3]">
+            <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
               03 // NEURAL.TERMINAL
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#E2F8FF] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F1F5F9] sm:text-4xl">
               Interactive Sentient CLI
             </h2>
           </div>
-          <p className="font-mono text-xs text-[#8FB4C2]">
+          <p className="font-mono text-xs text-[#94A3B8]">
             SHORTCUT: CTRL+K / ⌘K · CLIENT-SIDE RUNTIME
           </p>
         </div>
@@ -378,20 +378,20 @@ export function TerminalModal() {
       role="dialog"
       aria-modal="true"
       aria-label="Sentient Matrix interactive terminal"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(3,5,7,0.82)] p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(4,6,14,0.82)] p-4 backdrop-blur-sm"
       onClick={closeTerminal}
     >
       <div
         className="relative w-full max-w-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-2 flex items-center justify-between font-mono text-xs text-[#8FB4C2]">
+        <div className="mb-2 flex items-center justify-between font-mono text-xs text-[#94A3B8]">
           <span>SENTIENT_TERMINAL // QUICK OVERLAY</span>
           <button
             type="button"
             onClick={closeTerminal}
             aria-label="Close terminal modal"
-            className="inline-flex items-center gap-1 rounded border border-[rgba(0,255,163,0.25)] bg-[rgba(7,13,18,0.85)] px-2.5 py-1 text-[#E2F8FF] hover:border-[#00FFA3] hover:text-[#00FFA3]"
+            className="inline-flex items-center gap-1 rounded border border-[rgba(56,189,248,0.28)] bg-[rgba(10,15,32,0.85)] px-2.5 py-1 text-[#F1F5F9] hover:border-[#00E5FF] hover:text-[#00E5FF]"
           >
             <X className="h-3.5 w-3.5" />
             <span>ESC</span>
