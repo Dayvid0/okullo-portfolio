@@ -401,7 +401,7 @@ export function TerminalModal() {
           <button
             type="button"
             onClick={closeTerminal}
-            aria-label="Close terminal modal"
+            aria-label="ESC — Close terminal modal"
             className="inline-flex items-center gap-1 rounded border border-[rgba(56,189,248,0.28)] bg-[rgba(10,15,32,0.85)] px-2.5 py-1 text-[#F1F5F9] hover:border-[#00E5FF] hover:text-[#00E5FF]"
           >
             <X className="h-3.5 w-3.5" />

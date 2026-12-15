@@ -226,7 +226,11 @@ export function UplinkSection() {
                 <button
                   type="button"
                   onClick={() => copyValue("email", identity.email)}
-                  aria-label="Copy email address"
+                  aria-label={
+                    copiedField === "email"
+                      ? "Copied email address"
+                      : "Copy email address"
+                  }
                   className="inline-flex items-center gap-1.5 rounded border border-[rgba(0,229,255,0.3)] bg-[rgba(0,229,255,0.1)] px-2.5 py-1 font-mono text-xs text-[#00E5FF] transition-colors hover:bg-[rgba(0,229,255,0.2)]"
                 >
                   {copiedField === "email" ? (

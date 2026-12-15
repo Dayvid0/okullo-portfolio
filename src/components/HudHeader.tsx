@@ -152,7 +152,7 @@ export function HudHeader() {
             type="button"
             onClick={toggleFxLevel}
             aria-pressed={fxLevel === "HIGH"}
-            aria-label={`Toggle 3D background effects, currently ${fxLevel === "HIGH" ? "ON" : "OFF"}`}
+            aria-label={`3D: ${fxLevel === "HIGH" ? "ON" : "OFF"} — Toggle 3D background effects`}
             className="flex items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.26)] bg-[rgba(10,15,32,0.78)] px-2.5 py-1.5 font-mono text-xs tracking-wider text-[#F8FAFC] transition-all hover:border-[#00E5FF] hover:text-[#00E5FF]"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#D8B4FE]" />

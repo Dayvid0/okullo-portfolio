@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { useMatrixControl } from "../MatrixControlContext";
 
 function StaticBackdropFallback() {
   return (
@@ -45,16 +46,59 @@ function probeWebGLSupport(): boolean {
 }
 
 export function MatrixBackdrop() {
-  const [webglReady, setWebglReady] = useState<boolean | null>(null);
+  const { fxLevel, reducedMotion } = useMatrixControl();
+  const [shouldMount3D, setShouldMount3D] = useState(false);
 
   useEffect(() => {
-    const frameId = window.requestAnimationFrame(() => {
-      setWebglReady(probeWebGLSupport());
-    });
-    return () => window.cancelAnimationFrame(frameId);
-  }, []);
+    if (fxLevel !== "HIGH" || reducedMotion) {
+      return;
+    }
 
-  if (!webglReady) {
+    let cancelled = false;
+    let idleId: number | null = null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
+    const cleanup = () => {
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) {
+        globalThis.clearTimeout(timeoutId);
+      }
+      window.removeEventListener("pointermove", activate);
+      window.removeEventListener("scroll", activate);
+      window.removeEventListener("keydown", activate);
+    };
+
+    const activate = () => {
+      if (cancelled) return;
+      cancelled = true;
+      cleanup();
+      if (probeWebGLSupport()) {
+        setShouldMount3D(true);
+      }
+    };
+
+    window.addEventListener("pointermove", activate, {
+      passive: true,
+      once: true,
+    });
+    window.addEventListener("scroll", activate, { passive: true, once: true });
+    window.addEventListener("keydown", activate, { passive: true, once: true });
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(activate, { timeout: 1500 });
+    } else {
+      timeoutId = globalThis.setTimeout(activate, 1200);
+    }
+
+    return () => {
+      cancelled = true;
+      cleanup();
+    };
+  }, [fxLevel, reducedMotion]);
+
+  if (!shouldMount3D || fxLevel !== "HIGH" || reducedMotion) {
     return <StaticBackdropFallback />;
   }
 

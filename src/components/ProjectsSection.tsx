@@ -334,7 +334,7 @@ function ProjectListCard({
               href={project.repoUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`View ${project.title} source on GitHub`}
+              aria-label={`GitHub — ${project.title} source code`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.26)] bg-[rgba(4,6,14,0.7)] px-3 py-1.5 font-mono text-xs text-[#E2E8F0] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF]"
             >
               <GitBranch className="h-3.5 w-3.5" />
@@ -346,7 +346,7 @@ function ProjectListCard({
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Open ${project.title} live demo`}
+              aria-label={`Live Demo — ${project.title}`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(168,85,247,0.4)] bg-[rgba(168,85,247,0.12)] px-3 py-1.5 font-mono text-xs text-[#E9D5FF] transition-colors hover:border-[#D8B4FE] hover:bg-[rgba(168,85,247,0.22)]"
             >
               <ExternalLink className="h-3.5 w-3.5" />
