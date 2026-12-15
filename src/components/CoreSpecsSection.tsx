@@ -40,7 +40,11 @@ export function CoreSpecsSection() {
   );
 
   return (
-    <section id="specs" className="relative px-4 py-24 sm:px-6">
+    <section
+      id="specs"
+      aria-labelledby="heading-specs"
+      className="relative px-4 py-24 sm:px-6"
+    >
       <div className="mx-auto max-w-[1160px]">
         {/* Section Header */}
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -48,7 +52,10 @@ export function CoreSpecsSection() {
             <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
               01 // CORE.SPECS
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            <h2
+              id="heading-specs"
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
+            >
               Skills &amp; Core Stack
             </h2>
           </div>

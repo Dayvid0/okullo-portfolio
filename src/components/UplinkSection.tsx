@@ -189,14 +189,21 @@ export function UplinkSection() {
   };
 
   return (
-    <section id="uplink" className="relative px-4 pb-20 pt-24 sm:px-6">
+    <section
+      id="uplink"
+      aria-labelledby="heading-uplink"
+      className="relative px-4 pb-20 pt-24 sm:px-6"
+    >
       <div className="mx-auto max-w-[1160px]">
         <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
               05 // ESTABLISH.UPLINK
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            <h2
+              id="heading-uplink"
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
+            >
               Contact &amp; Links
             </h2>
           </div>
@@ -574,24 +581,6 @@ export function UplinkSection() {
         </div>
 
         {/* Clean Footer Bar */}
-        <footer className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-[rgba(56,189,248,0.18)] pt-6 font-mono text-xs text-[#CBD5E1] sm:flex-row">
-          <span>
-            [ {identity.name.toUpperCase()} ] · {identity.location.toUpperCase()}
-          </span>
-          <div className="flex flex-wrap items-center gap-5">
-            {socials.map((social) => (
-              <a
-                key={social.id}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                className="text-[#CBD5E1] transition-colors hover:text-[#00E5FF]"
-              >
-                {social.label}
-              </a>
-            ))}
-          </div>
-        </footer>
       </div>
     </section>
   );

@@ -97,6 +97,10 @@ export function CyborgPortrait() {
             <img
               src={imageSrc}
               alt="Okullo David — Half-Human Half-Robot Cybernetic Portrait"
+              width={1000}
+              height={1250}
+              loading="eager"
+              decoding="async"
               onError={() => setImgFailed(true)}
               className={`h-full w-full object-cover object-center transition-all duration-500 ${
                 activeScan

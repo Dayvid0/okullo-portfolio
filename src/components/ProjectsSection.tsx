@@ -387,7 +387,11 @@ export function ProjectsSection() {
   const hubY = 290;
 
   return (
-    <section id="modules" className="relative px-4 py-24 sm:px-6">
+    <section
+      id="modules"
+      aria-labelledby="heading-modules"
+      className="relative px-4 py-24 sm:px-6"
+    >
       <div className="mx-auto max-w-[1160px]">
         {/* Section Header + View Mode Toggle */}
         <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -395,7 +399,10 @@ export function ProjectsSection() {
             <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
               02 // DEPLOYED.SYSTEMS
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            <h2
+              id="heading-modules"
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
+            >
               Selected Projects
             </h2>
           </div>
@@ -409,6 +416,7 @@ export function ProjectsSection() {
             >
               <button
                 type="button"
+                aria-pressed={viewMode === "LIST"}
                 onClick={() => setViewMode("LIST")}
                 className={`inline-flex items-center gap-1.5 rounded px-3.5 py-1.5 transition-all ${
                   viewMode === "LIST"
@@ -421,6 +429,7 @@ export function ProjectsSection() {
               </button>
               <button
                 type="button"
+                aria-pressed={viewMode === "GRAPH"}
                 onClick={() => setViewMode("GRAPH")}
                 className={`inline-flex items-center gap-1.5 rounded px-3.5 py-1.5 transition-all ${
                   viewMode === "GRAPH"

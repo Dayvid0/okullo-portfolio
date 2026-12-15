@@ -53,6 +53,7 @@ export function HeroSection() {
   return (
     <section
       id="boot"
+      aria-labelledby="heading-hero"
       className="relative flex min-h-screen flex-col justify-center px-4 pb-20 pt-28 sm:px-6"
     >
       <div className="mx-auto w-full max-w-[1160px]">
@@ -82,7 +83,10 @@ export function HeroSection() {
             </div>
 
             {/* Primary Statement Headline */}
-            <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[3.5rem]">
+            <h1
+              id="heading-hero"
+              className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[3.5rem]"
+            >
               Building{" "}
               <span className="bg-gradient-to-r from-[#00E5FF] via-[#3B82F6] to-[#C084FC] bg-clip-text text-transparent">
                 intelligent systems

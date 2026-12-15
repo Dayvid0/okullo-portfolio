@@ -151,6 +151,7 @@ export function HudHeader() {
           <button
             type="button"
             onClick={toggleFxLevel}
+            aria-pressed={fxLevel === "HIGH"}
             aria-label={`Toggle 3D background effects, currently ${fxLevel === "HIGH" ? "ON" : "OFF"}`}
             className="flex items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.26)] bg-[rgba(10,15,32,0.78)] px-2.5 py-1.5 font-mono text-xs tracking-wider text-[#F8FAFC] transition-all hover:border-[#00E5FF] hover:text-[#00E5FF]"
           >
@@ -173,6 +174,8 @@ export function HudHeader() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
             aria-label="Toggle navigation menu"
             className="flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(56,189,248,0.24)] bg-[rgba(10,15,32,0.78)] text-[#F8FAFC] lg:hidden"
           >
@@ -187,7 +190,10 @@ export function HudHeader() {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="border-t border-[rgba(56,189,248,0.18)] bg-[rgba(4,6,14,0.95)] px-4 py-4 backdrop-blur-xl lg:hidden">
+        <div
+          id="mobile-nav-drawer"
+          className="border-t border-[rgba(56,189,248,0.18)] bg-[rgba(4,6,14,0.95)] px-4 py-4 backdrop-blur-xl lg:hidden"
+        >
           <div className="flex flex-col gap-3">
             {NAV_ITEMS.map((item) => (
               <a

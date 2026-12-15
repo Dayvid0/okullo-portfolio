@@ -350,14 +350,21 @@ function TerminalConsole({ compact = false }: { compact?: boolean }) {
 
 export function TerminalSection() {
   return (
-    <section id="terminal" className="relative px-4 py-24 sm:px-6">
+    <section
+      id="terminal"
+      aria-labelledby="heading-terminal"
+      className="relative px-4 py-24 sm:px-6"
+    >
       <div className="mx-auto max-w-[1160px]">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
               03 // NEURAL.TERMINAL
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            <h2
+              id="heading-terminal"
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
+            >
               Interactive Terminal
             </h2>
           </div>

@@ -22,14 +22,21 @@ function renderHighlightWithTodos(text: string) {
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="relative px-4 py-24 sm:px-6">
+    <section
+      id="experience"
+      aria-labelledby="heading-experience"
+      className="relative px-4 py-24 sm:px-6"
+    >
       <div className="mx-auto max-w-[1160px]">
         <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
               04 // EXEC.LOG
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            <h2
+              id="heading-experience"
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
+            >
               Work Experience
             </h2>
           </div>
