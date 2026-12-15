@@ -353,7 +353,7 @@ export function TerminalSection() {
     <section
       id="terminal"
       aria-labelledby="heading-terminal"
-      className="relative px-4 py-24 sm:px-6"
+      className="relative px-4 py-16 sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-[1160px]">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

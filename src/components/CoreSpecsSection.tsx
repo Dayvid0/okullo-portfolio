@@ -43,7 +43,7 @@ export function CoreSpecsSection() {
     <section
       id="specs"
       aria-labelledby="heading-specs"
-      className="relative px-4 py-24 sm:px-6"
+      className="relative px-4 py-16 sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-[1160px]">
         {/* Section Header */}

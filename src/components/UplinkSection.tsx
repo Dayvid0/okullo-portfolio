@@ -192,7 +192,7 @@ export function UplinkSection() {
     <section
       id="uplink"
       aria-labelledby="heading-uplink"
-      className="relative px-4 pb-20 pt-24 sm:px-6"
+      className="relative px-4 py-16 sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-[1160px]">
         <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

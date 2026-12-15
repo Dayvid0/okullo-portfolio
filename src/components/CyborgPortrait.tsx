@@ -46,7 +46,7 @@ export function CyborgPortrait() {
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[390px]">
+    <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[330px] xl:max-w-[375px]">
       {/* Outer Ambient Nebula Glow */}
       <div
         aria-hidden="true"
@@ -69,24 +69,24 @@ export function CyborgPortrait() {
             ? `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
             : "none",
         }}
-        className="relative overflow-hidden rounded-2xl border border-[rgba(56,189,248,0.28)] bg-[rgba(10,15,32,0.72)] p-2.5 shadow-[0_0_50px_rgba(59,130,246,0.16)] backdrop-blur-xl transition-transform duration-200"
+        className="relative overflow-hidden rounded-2xl border border-[rgba(56,189,248,0.28)] bg-[rgba(10,15,32,0.72)] p-3 shadow-[0_0_50px_rgba(59,130,246,0.16)] backdrop-blur-xl transition-transform duration-200"
       >
-        {/* Futuristic Corner Brackets */}
+        {/* Futuristic Corner Brackets (positioned cleanly on outer frame perimeter) */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-2 top-2 z-30 h-5 w-5 border-l-2 border-t-2 border-[#00E5FF]"
+          className="pointer-events-none absolute left-1.5 top-1.5 z-30 h-4 w-4 border-l-2 border-t-2 border-[#00E5FF]"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-2 top-2 z-30 h-5 w-5 border-r-2 border-t-2 border-[#A855F7]"
+          className="pointer-events-none absolute right-1.5 top-1.5 z-30 h-4 w-4 border-r-2 border-t-2 border-[#A855F7]"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-2 left-2 z-30 h-5 w-5 border-b-2 border-l-2 border-[#3B82F6]"
+          className="pointer-events-none absolute bottom-1.5 left-1.5 z-30 h-4 w-4 border-b-2 border-l-2 border-[#3B82F6]"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-2 right-2 z-30 h-5 w-5 border-b-2 border-r-2 border-[#D946EF]"
+          className="pointer-events-none absolute bottom-1.5 right-1.5 z-30 h-4 w-4 border-b-2 border-r-2 border-[#D946EF]"
         />
 
         {/* Portrait Viewport */}
@@ -309,7 +309,7 @@ export function CyborgPortrait() {
         </div>
 
         {/* Interactive Footer Control Strip */}
-        <div className="mt-2.5 flex items-center justify-between px-1 font-mono text-xs text-[#CBD5E1]">
+        <div className="mt-1 flex items-center justify-between gap-2 px-5 py-3.5 font-mono text-xs text-[#CBD5E1]">
           <span className="inline-flex items-center gap-1.5">
             <Cpu className="h-3.5 w-3.5 text-[#60A5FA]" />
             <span>SENTIENT // v2.6</span>

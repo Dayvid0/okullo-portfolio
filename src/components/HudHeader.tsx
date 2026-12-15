@@ -94,7 +94,7 @@ export function HudHeader() {
             />
             OKULLO DAVID
           </span>
-          <span className="hidden items-center gap-1.5 rounded-full border border-[rgba(56,189,248,0.28)] bg-[rgba(10,15,32,0.78)] px-2.5 py-0.5 text-xs text-[#00E5FF] xl:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-full border border-[rgba(56,189,248,0.28)] bg-[rgba(10,15,32,0.78)] px-2.5 py-0.5 text-xs text-[#00E5FF] 2xl:inline-flex">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00E5FF] motion-reduce:animate-none" />
             {sceneMode === "matrix" ? "NEBULA" : "NEURAL"}
           </span>
@@ -103,14 +103,14 @@ export function HudHeader() {
         {/* Center: Section Jump Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-5 lg:flex"
+          className="hidden items-center gap-6 lg:flex"
         >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
               title={item.title}
-              className="group inline-flex items-baseline gap-1.5 font-sans text-sm font-medium text-[#E2E8F0] transition-colors hover:text-[#00E5FF]"
+              className="group inline-flex items-baseline gap-1.5 whitespace-nowrap font-sans text-sm font-medium text-[#E2E8F0] transition-colors hover:text-[#00E5FF]"
             >
               <span className="font-mono text-xs text-[#A8B8CE] transition-colors group-hover:text-[#00E5FF]">
                 {item.code}
@@ -128,10 +128,10 @@ export function HudHeader() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub profile"
-              className="hidden items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.24)] bg-[rgba(10,15,32,0.78)] px-2.5 py-1.5 font-mono text-xs text-[#E2E8F0] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF] md:inline-flex"
+              title="GitHub (@Dayvid0)"
+              className="hidden h-9 w-9 items-center justify-center rounded-lg border border-[rgba(56,189,248,0.24)] bg-[rgba(10,15,32,0.78)] text-[#E2E8F0] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF] md:inline-flex"
             >
-              <GitHubIcon className="h-3.5 w-3.5" />
-              <span className="hidden xl:inline">GitHub</span>
+              <GitHubIcon className="h-4 w-4" />
             </a>
           )}
 
@@ -141,10 +141,10 @@ export function HudHeader() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn profile"
-              className="hidden items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.24)] bg-[rgba(10,15,32,0.78)] px-2.5 py-1.5 font-mono text-xs text-[#E2E8F0] transition-colors hover:border-[#D8B4FE] hover:text-[#D8B4FE] md:inline-flex"
+              title="LinkedIn (Okullo David)"
+              className="hidden h-9 w-9 items-center justify-center rounded-lg border border-[rgba(56,189,248,0.24)] bg-[rgba(10,15,32,0.78)] text-[#E2E8F0] transition-colors hover:border-[#D8B4FE] hover:text-[#D8B4FE] md:inline-flex"
             >
-              <LinkedInIcon className="h-3.5 w-3.5" />
-              <span className="hidden xl:inline">LinkedIn</span>
+              <LinkedInIcon className="h-4 w-4" />
             </a>
           )}
 
@@ -153,7 +153,7 @@ export function HudHeader() {
             onClick={toggleFxLevel}
             aria-pressed={fxLevel === "HIGH"}
             aria-label={`3D: ${fxLevel === "HIGH" ? "ON" : "OFF"} — Toggle 3D background effects`}
-            className="flex items-center gap-1.5 rounded-lg border border-[rgba(56,189,248,0.26)] bg-[rgba(10,15,32,0.78)] px-2.5 py-1.5 font-mono text-xs tracking-wider text-[#F8FAFC] transition-all hover:border-[#00E5FF] hover:text-[#00E5FF]"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[rgba(56,189,248,0.26)] bg-[rgba(10,15,32,0.78)] px-2.5 py-1.5 font-mono text-xs tracking-wider text-[#F8FAFC] transition-all hover:border-[#00E5FF] hover:text-[#00E5FF]"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#D8B4FE]" />
             <span>3D: {fxLevel === "HIGH" ? "ON" : "OFF"}</span>
@@ -162,10 +162,10 @@ export function HudHeader() {
           <button
             type="button"
             onClick={openTerminal}
-            className="hidden items-center gap-1.5 rounded-lg border border-[rgba(59,130,246,0.45)] bg-[rgba(59,130,246,0.16)] px-3 py-1.5 font-mono text-xs font-medium tracking-wider text-[#00E5FF] transition-all hover:border-[#A855F7] hover:bg-[rgba(168,85,247,0.2)] hover:text-[#F8FAFC] sm:flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-lg border border-[rgba(59,130,246,0.45)] bg-[rgba(59,130,246,0.16)] px-3 py-1.5 font-mono text-xs font-medium tracking-wider text-[#00E5FF] transition-all hover:border-[#A855F7] hover:bg-[rgba(168,85,247,0.2)] hover:text-[#F8FAFC] sm:flex"
           >
             <Terminal className="h-3.5 w-3.5" />
-            <span>&gt;_ CLI</span>
+            <span>CLI</span>
             <kbd className="ml-0.5 rounded bg-[rgba(4,6,14,0.85)] px-1.5 py-0.5 text-xs text-[#CBD5E1]">
               ⌘K
             </kbd>
