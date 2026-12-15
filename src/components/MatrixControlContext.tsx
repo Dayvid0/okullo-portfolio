@@ -16,6 +16,7 @@ interface MatrixControlContextValue {
   sceneMode: SceneMode;
   setSceneMode: (mode: SceneMode) => void;
   fxLevel: FxLevel;
+  setFxLevel: (level: FxLevel) => void;
   toggleFxLevel: () => void;
   reducedMotion: boolean;
   terminalOpen: boolean;
@@ -40,10 +41,28 @@ export function MatrixControlProvider({
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReducedMotion(media.matches);
-    sync();
+    const nav = navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    };
+    const lowCores =
+      typeof nav.hardwareConcurrency === "number" &&
+      nav.hardwareConcurrency > 0 &&
+      nav.hardwareConcurrency <= 2;
+    const saveData = Boolean(nav.connection?.saveData);
+
+    const sync = () => {
+      setReducedMotion(media.matches);
+      if (media.matches || lowCores || saveData) {
+        setFxLevel("OFF");
+      }
+    };
+    const frameId = window.requestAnimationFrame(sync);
+
     media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      media.removeEventListener("change", sync);
+    };
   }, []);
 
   useEffect(() => {
@@ -75,6 +94,7 @@ export function MatrixControlProvider({
       sceneMode,
       setSceneMode,
       fxLevel,
+      setFxLevel,
       toggleFxLevel,
       reducedMotion,
       terminalOpen,

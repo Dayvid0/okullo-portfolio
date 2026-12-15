@@ -1,20 +1,34 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ScanEye, Cpu, ShieldCheck } from "lucide-react";
+import { useMatrixControl } from "./MatrixControlContext";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export function CyborgPortrait() {
+  const { fxLevel, reducedMotion } = useMatrixControl();
+  const [isCoarsePointer, setIsCoarsePointer] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
   const [scanBoost, setScanBoost] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
+  useEffect(() => {
+    const media = window.matchMedia("(pointer: coarse)");
+    const sync = () => setIsCoarsePointer(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  const fxEnabled = fxLevel === "HIGH" && !reducedMotion;
+  const tiltEnabled = fxEnabled && !isCoarsePointer;
   const activeScan = scanBoost || hovered;
   const imageSrc = `${BASE_PATH}/images/david-cyborg.png`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!tiltEnabled) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
@@ -48,10 +62,12 @@ export function CyborgPortrait() {
       {/* Interactive 3D-Tilt Holographic Frame */}
       <div
         onMouseEnter={() => setHovered(true)}
-        onMouseMove={handleMouseMove}
+        onMouseMove={tiltEnabled ? handleMouseMove : undefined}
         onMouseLeave={handleMouseLeave}
         style={{
-          transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+          transform: tiltEnabled
+            ? `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
+            : "none",
         }}
         className="relative overflow-hidden rounded-2xl border border-[rgba(56,189,248,0.28)] bg-[rgba(10,15,32,0.72)] p-2.5 shadow-[0_0_50px_rgba(59,130,246,0.16)] backdrop-blur-xl transition-transform duration-200"
       >
@@ -146,27 +162,31 @@ export function CyborgPortrait() {
             }}
           />
 
-          {/* Interactive Cursor Hologram Glint */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-            style={{
-              opacity: activeScan ? 0.75 : 0.18,
-              background: `radial-gradient(240px circle at ${tilt.gx}% ${tilt.gy}%, rgba(0, 229, 255, 0.18), rgba(168, 85, 247, 0.08) 45%, transparent 70%)`,
-            }}
-          />
+          {/* Interactive Cursor Hologram Glint (disabled when 3D is OFF / reduced motion / touch) */}
+          {tiltEnabled && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+              style={{
+                opacity: activeScan ? 0.8 : 0.2,
+                background: `radial-gradient(240px circle at ${tilt.gx}% ${tilt.gy}%, rgba(0, 229, 255, 0.2), rgba(168, 85, 247, 0.1) 45%, transparent 72%)`,
+              }}
+            />
+          )}
 
-          {/* Animated Cybernetic Laser Scanline Sweep */}
-          <div
-            aria-hidden="true"
-            className="animate-scanline pointer-events-none absolute inset-x-0 top-0 z-20 h-12"
-            style={{
-              background:
-                "linear-gradient(to bottom, transparent, rgba(0, 229, 255, 0.20) 55%, rgba(168, 85, 247, 0.36) 92%, rgba(253, 230, 138, 0.85) 100%)",
-              borderBottom: "1px solid rgba(0, 229, 255, 0.85)",
-              boxShadow: "0 4px 18px rgba(0, 229, 255, 0.38)",
-            }}
-          />
+          {/* Animated Cybernetic Laser Scanline Sweep (disabled when 3D is OFF or reduced motion) */}
+          {fxEnabled && (
+            <div
+              aria-hidden="true"
+              className="animate-scanline pointer-events-none absolute inset-x-0 top-0 z-20 h-12"
+              style={{
+                background:
+                  "linear-gradient(to bottom, transparent, rgba(0, 229, 255, 0.20) 55%, rgba(168, 85, 247, 0.36) 92%, rgba(253, 230, 138, 0.85) 100%)",
+                borderBottom: "1px solid rgba(0, 229, 255, 0.85)",
+                boxShadow: "0 4px 18px rgba(0, 229, 255, 0.38)",
+              }}
+            />
+          )}
 
           {/* Ultra-Clean Bionic Optic Reticle & On-Demand Holographic Telemetry Overlay */}
           <svg
@@ -187,7 +207,7 @@ export function CyborgPortrait() {
                 stroke="rgba(0, 229, 255, 0.78)"
                 strokeWidth={activeScan ? "1.25" : "0.95"}
                 strokeDasharray="6 5"
-                className="animate-reticle-spin origin-center"
+                className={fxEnabled ? "animate-reticle-spin origin-center" : ""}
               />
               <circle
                 r="15"
@@ -229,14 +249,14 @@ export function CyborgPortrait() {
                 stroke="#00E5FF"
                 strokeWidth="1.1"
                 strokeDasharray="5 5"
-                className="animate-data-flow"
+                className={fxEnabled ? "animate-data-flow" : ""}
               />
               <path
                 d="M242 224 L266 240 L296 240"
                 stroke="#A855F7"
                 strokeWidth="1.1"
                 strokeDasharray="5 5"
-                className="animate-data-flow"
+                className={fxEnabled ? "animate-data-flow" : ""}
               />
               <circle cx="296" cy="124" r="2.5" fill="#00E5FF" />
               <circle cx="296" cy="240" r="2.5" fill="#A855F7" />

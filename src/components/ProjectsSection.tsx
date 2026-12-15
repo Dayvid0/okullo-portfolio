@@ -26,6 +26,7 @@ import {
   type ProjectModule,
 } from "@/content/profile";
 import { ErpArchitectureDiagram } from "./ErpArchitectureDiagram";
+import { TiltCard } from "./TiltCard";
 
 type DomainFilter = "ALL" | ProjectDomain;
 type ViewMode = "LIST" | "GRAPH";
@@ -195,13 +196,17 @@ function ProjectListCard({
   const isErp = project.id === ERP_PROJECT_ID;
 
   return (
-    <article
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-[rgba(10,15,32,0.78)] p-6 backdrop-blur-xl transition-all sm:p-7 ${
-        project.featured
-          ? "border-[rgba(0,229,255,0.42)] shadow-[0_0_40px_rgba(0,229,255,0.1)] md:col-span-2"
-          : "border-[rgba(56,189,248,0.24)] hover:border-[rgba(168,85,247,0.48)] hover:shadow-[0_0_32px_rgba(168,85,247,0.14)]"
-      }`}
+    <TiltCard
+      maxTilt={isErp && erpExpanded ? 2.5 : 5}
+      className={project.featured ? "md:col-span-2" : ""}
     >
+      <article
+        className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border bg-[rgba(10,15,32,0.78)] p-6 backdrop-blur-xl transition-all sm:p-7 ${
+          project.featured
+            ? "border-[rgba(0,229,255,0.42)] shadow-[0_0_40px_rgba(0,229,255,0.1)]"
+            : "border-[rgba(56,189,248,0.24)] hover:border-[rgba(168,85,247,0.48)] hover:shadow-[0_0_32px_rgba(168,85,247,0.14)]"
+        }`}
+      >
       <div>
         {/* Card Meta Row */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -351,6 +356,7 @@ function ProjectListCard({
         </div>
       </div>
     </article>
+    </TiltCard>
   );
 }
 

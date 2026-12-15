@@ -18,6 +18,7 @@ interface SceneSharedRefs {
   pointerRef: React.MutableRefObject<THREE.Vector2>;
   sceneModeRef: React.MutableRefObject<SceneMode>;
   reducedMotionRef: React.MutableRefObject<boolean>;
+  isHiddenRef: React.MutableRefObject<boolean>;
 }
 
 const STAR_COUNT = 1480;
@@ -25,7 +26,11 @@ const STAR_COUNT = 1480;
 /**
  * 3D Deep Space Starfield & Floating Data Dust
  */
-function DeepStarfield({ pointerRef, reducedMotionRef }: SceneSharedRefs) {
+function DeepStarfield({
+  pointerRef,
+  reducedMotionRef,
+  isHiddenRef,
+}: SceneSharedRefs) {
   const pointsRef = useRef<THREE.Points>(null);
 
   const geometry = useMemo(() => {
@@ -94,7 +99,7 @@ function DeepStarfield({ pointerRef, reducedMotionRef }: SceneSharedRefs) {
         void main() {
           float d = length(gl_PointCoord - vec2(0.5));
           if (d > 0.5) discard;
-          float alpha = smoothstep(0.5, 0.05, d) * vTwinkle * 0.85;
+          float alpha = smoothstep(0.5, 0.05, d) * vTwinkle * 0.62;
           gl_FragColor = vec4(vColor, alpha);
         }
       `,
@@ -116,6 +121,7 @@ function DeepStarfield({ pointerRef, reducedMotionRef }: SceneSharedRefs) {
   }, [geometry, material]);
 
   useFrame((state, rawDelta) => {
+    if (isHiddenRef.current) return;
     const delta = Math.min(rawDelta, 0.05);
     const reduced = reducedMotionRef.current;
     if (!reduced) {
@@ -146,6 +152,7 @@ function SentientNebulaWave({
   pointerRef,
   sceneModeRef,
   reducedMotionRef,
+  isHiddenRef,
 }: SceneSharedRefs) {
   const groupRef = useRef<THREE.Group>(null);
   const coreMeshRef = useRef<THREE.Mesh>(null);
@@ -287,6 +294,7 @@ function SentientNebulaWave({
   }, [nebulaGeometry, wireframeMaterial, coreHaloMaterial]);
 
   useFrame((state, rawDelta) => {
+    if (isHiddenRef.current) return;
     const delta = Math.min(rawDelta, 0.05);
     const reduced = reducedMotionRef.current;
     const scroll = scrollRef.current;
@@ -315,8 +323,8 @@ function SentientNebulaWave({
 
     const targetOpacity =
       mode === "neural"
-        ? 0.24
-        : THREE.MathUtils.lerp(0.76, 0.28, THREE.MathUtils.clamp(scroll * 1.1, 0, 1));
+        ? 0.2
+        : THREE.MathUtils.lerp(0.58, 0.24, THREE.MathUtils.clamp(scroll * 1.1, 0, 1));
     wireMat.uniforms.uOpacity.value = THREE.MathUtils.lerp(
       wireMat.uniforms.uOpacity.value,
       targetOpacity,
@@ -325,8 +333,8 @@ function SentientNebulaWave({
 
     const targetHalo =
       mode === "neural"
-        ? 0.35
-        : THREE.MathUtils.lerp(0.95, 0.35, THREE.MathUtils.clamp(scroll * 1.2, 0, 1));
+        ? 0.28
+        : THREE.MathUtils.lerp(0.62, 0.26, THREE.MathUtils.clamp(scroll * 1.2, 0, 1));
     haloMat.uniforms.uIntensity.value = THREE.MathUtils.lerp(
       haloMat.uniforms.uIntensity.value,
       targetHalo,
@@ -386,6 +394,7 @@ function NeuralTopologyGraph({
   pointerRef,
   sceneModeRef,
   reducedMotionRef,
+  isHiddenRef,
 }: SceneSharedRefs) {
   const groupRef = useRef<THREE.Group>(null);
   const nodesRef = useRef<THREE.InstancedMesh>(null);
@@ -485,6 +494,7 @@ function NeuralTopologyGraph({
   const intensityRef = useRef(0.25);
 
   useFrame((state, rawDelta) => {
+    if (isHiddenRef.current) return;
     const delta = Math.min(rawDelta, 0.05);
     const reduced = reducedMotionRef.current;
     const scroll = scrollRef.current;
@@ -493,8 +503,8 @@ function NeuralTopologyGraph({
 
     const targetIntensity =
       mode === "neural"
-        ? 1.0
-        : THREE.MathUtils.clamp(0.18 + scroll * 0.9, 0.18, 0.96);
+        ? 0.85
+        : THREE.MathUtils.clamp(0.16 + scroll * 0.72, 0.16, 0.8);
     intensityRef.current = THREE.MathUtils.lerp(
       intensityRef.current,
       targetIntensity,
@@ -503,9 +513,9 @@ function NeuralTopologyGraph({
 
     const k = intensityRef.current;
 
-    if (lineMatRef.current) lineMatRef.current.opacity = 0.06 + k * 0.28;
-    if (nodeMatRef.current) nodeMatRef.current.opacity = 0.18 + k * 0.74;
-    if (pulseMatRef.current) pulseMatRef.current.opacity = 0.16 + k * 0.82;
+    if (lineMatRef.current) lineMatRef.current.opacity = 0.05 + k * 0.22;
+    if (nodeMatRef.current) nodeMatRef.current.opacity = 0.14 + k * 0.56;
+    if (pulseMatRef.current) pulseMatRef.current.opacity = 0.14 + k * 0.62;
 
     const tempVec = tempVecRef.current;
     const dummy = dummyRef.current;
@@ -599,10 +609,12 @@ function CameraRig({
   scrollRef,
   pointerRef,
   reducedMotionRef,
+  isHiddenRef,
 }: SceneSharedRefs) {
   const targetRef = useRef(new THREE.Vector3());
 
   useFrame((state, rawDelta) => {
+    if (isHiddenRef.current) return;
     const delta = Math.min(rawDelta, 0.05);
     const scroll = reducedMotionRef.current ? 0 : scrollRef.current;
     const px = reducedMotionRef.current ? 0 : pointerRef.current.x;
@@ -616,14 +628,54 @@ function CameraRig({
   return null;
 }
 
+/**
+ * Lightweight FPS watchdog: monitors the first ~3s of active frames (60+ frames)
+ * and auto-disables 3D effects if average FPS stays below 28.
+ */
+function FpsWatchdog({
+  isHiddenRef,
+  onLowFps,
+}: {
+  isHiddenRef: React.MutableRefObject<boolean>;
+  onLowFps: () => void;
+}) {
+  const framesRef = useRef(0);
+  const elapsedRef = useRef(0);
+  const settledRef = useRef(false);
+
+  useFrame((_, rawDelta) => {
+    if (settledRef.current || isHiddenRef.current) return;
+    // Ignore huge spikes from initial mount or tab resume
+    if (rawDelta > 0.25) return;
+    framesRef.current += 1;
+    elapsedRef.current += rawDelta;
+
+    if (elapsedRef.current >= 3.0 && framesRef.current >= 60) {
+      const avgFps = framesRef.current / elapsedRef.current;
+      settledRef.current = true;
+      if (avgFps < 28) {
+        onLowFps();
+      }
+    } else if (elapsedRef.current >= 3.5 && framesRef.current < 60) {
+      // Very low framerate (< ~17 FPS) didn't even reach 60 frames in 3.5s
+      settledRef.current = true;
+      onLowFps();
+    }
+  });
+
+  return null;
+}
+
 export default function SentientMatrixScene() {
-  const { sceneMode, fxLevel, reducedMotion } = useMatrixControl();
+  const { sceneMode, fxLevel, setFxLevel, reducedMotion } = useMatrixControl();
   const [contextLost, setContextLost] = useState(false);
+  const [isTabHidden, setIsTabHidden] = useState(false);
 
   const scrollRef = useRef(0);
   const pointerRef = useRef(new THREE.Vector2(0, 0));
   const sceneModeRef = useRef<SceneMode>(sceneMode);
   const reducedMotionRef = useRef(reducedMotion);
+  const isHiddenRef = useRef(false);
 
   useEffect(() => {
     sceneModeRef.current = sceneMode;
@@ -632,6 +684,19 @@ export default function SentientMatrixScene() {
   useEffect(() => {
     reducedMotionRef.current = reducedMotion;
   }, [reducedMotion]);
+
+  useEffect(() => {
+    const syncVisibility = () => {
+      const hidden = document.visibilityState === "hidden";
+      isHiddenRef.current = hidden;
+      setIsTabHidden(hidden);
+    };
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", syncVisibility);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -682,6 +747,7 @@ export default function SentientMatrixScene() {
     >
       <Canvas
         dpr={[1, 2]}
+        frameloop={isTabHidden ? "never" : "always"}
         camera={{ position: [0, 0, 8.6], fov: 50, near: 0.1, far: 65 }}
         gl={{
           antialias: true,
@@ -707,29 +773,37 @@ export default function SentientMatrixScene() {
         }}
       >
         <fog attach="fog" args={["#04060E", 11, 34]} />
+        <FpsWatchdog
+          isHiddenRef={isHiddenRef}
+          onLowFps={() => setFxLevel("OFF")}
+        />
         <CameraRig
           scrollRef={scrollRef}
           pointerRef={pointerRef}
           sceneModeRef={sceneModeRef}
           reducedMotionRef={reducedMotionRef}
+          isHiddenRef={isHiddenRef}
         />
         <DeepStarfield
           scrollRef={scrollRef}
           pointerRef={pointerRef}
           sceneModeRef={sceneModeRef}
           reducedMotionRef={reducedMotionRef}
+          isHiddenRef={isHiddenRef}
         />
         <SentientNebulaWave
           scrollRef={scrollRef}
           pointerRef={pointerRef}
           sceneModeRef={sceneModeRef}
           reducedMotionRef={reducedMotionRef}
+          isHiddenRef={isHiddenRef}
         />
         <NeuralTopologyGraph
           scrollRef={scrollRef}
           pointerRef={pointerRef}
           sceneModeRef={sceneModeRef}
           reducedMotionRef={reducedMotionRef}
+          isHiddenRef={isHiddenRef}
         />
       </Canvas>
       {/* Subtle deep-space vignette */}
