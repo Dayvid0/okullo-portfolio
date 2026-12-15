@@ -1,0 +1,404 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { Terminal as TerminalIcon, X, CornerDownLeft } from "lucide-react";
+import { PROFILE } from "@/content/profile";
+import { useMatrixControl, type SceneMode } from "./MatrixControlContext";
+
+interface TerminalEntry {
+  id: number;
+  kind: "input" | "output" | "system" | "warn";
+  lines: string[];
+}
+
+const QUICK_COMMANDS = [
+  "help",
+  "whoami",
+  "skills",
+  "projects",
+  "experience",
+  "education",
+  "socials",
+  "contact",
+  "mode neural",
+  "mode matrix",
+];
+
+function evaluateCommand(
+  rawInput: string,
+  setSceneMode: (mode: SceneMode) => void,
+): { clear?: boolean; kind: TerminalEntry["kind"]; lines: string[] } {
+  const cmd = rawInput.trim().toLowerCase();
+
+  if (!cmd) {
+    return { kind: "output", lines: [] };
+  }
+
+  if (cmd === "clear") {
+    return { clear: true, kind: "system", lines: [] };
+  }
+
+  if (cmd === "help") {
+    return {
+      kind: "output",
+      lines: [
+        "AVAILABLE SENTIENT_MATRIX COMMANDS:",
+        "  whoami        — Engineer profile, headline & location",
+        "  skills        — 7 technical capability categories",
+        "  projects      — 4 selected engineering case studies & links",
+        "  experience    — Work history & progression at Tech Things Ltd",
+        "  education     — Academic credentials",
+        "  socials       — Verified GitHub, LinkedIn & X profiles",
+        "  contact       — Direct email & phone uplink",
+        "  mode matrix   — Shift 3D WebGL field to Volumetric Code Matrix",
+        "  mode neural   — Shift 3D WebGL field to Neural Topology Graph",
+        "  clear         — Clear terminal buffer",
+      ],
+    };
+  }
+
+  if (cmd === "whoami") {
+    const { identity } = PROFILE;
+    return {
+      kind: "output",
+      lines: [
+        `NAME     : ${identity.name} (${identity.fullName})`,
+        `TITLE    : ${identity.headline}`,
+        `LOCATION : ${identity.location}`,
+        `CORE     : ${identity.coreStackBadges.join(" · ")}`,
+        `SUMMARY  : ${identity.summary}`,
+      ],
+    };
+  }
+
+  if (cmd === "education") {
+    return {
+      kind: "output",
+      lines: PROFILE.education.flatMap((edu) => [
+        `${edu.degree} (${edu.graduationYear})`,
+        `  ${edu.institution}, ${edu.location}`,
+      ]),
+    };
+  }
+
+  if (cmd === "skills") {
+    return {
+      kind: "output",
+      lines: PROFILE.skillCategories.map(
+        (cat) => `${cat.code} ${cat.label}: ${cat.items.join(", ")}`,
+      ),
+    };
+  }
+
+  if (cmd === "projects") {
+    return {
+      kind: "output",
+      lines: PROFILE.projects.flatMap((p) => [
+        `${p.code} [${p.domain}] ${p.title} — ${p.tagline}`,
+        `  ${p.visibility === "PRIVATE" ? "Private Enterprise System" : [p.liveUrl ? `Live: ${p.liveUrl}` : null, p.repoUrl ? `Repo: ${p.repoUrl}` : null].filter(Boolean).join(" | ")}`,
+      ]),
+    };
+  }
+
+  if (cmd === "experience") {
+    return {
+      kind: "output",
+      lines: PROFILE.experience.flatMap((e) => [
+        `${e.code} [${e.period}] ${e.role}`,
+        `  ${e.organization} · ${e.location}`,
+        `  ${e.summary}`,
+      ]),
+    };
+  }
+
+  if (cmd === "socials") {
+    return {
+      kind: "output",
+      lines: PROFILE.socials.map(
+        (s) => `${s.label.padEnd(11, " ")}: ${s.href}`,
+      ),
+    };
+  }
+
+  if (cmd === "contact") {
+    const { identity } = PROFILE;
+    return {
+      kind: "output",
+      lines: [
+        `EMAIL    : ${identity.email}`,
+        `PHONE    : ${identity.phone}`,
+        `LOCATION : ${identity.location}`,
+        ...PROFILE.socials.map(
+          (s) => `${s.label.toUpperCase().padEnd(9, " ")}: ${s.href}`,
+        ),
+      ],
+    };
+  }
+
+  if (cmd === "mode matrix") {
+    setSceneMode("matrix");
+    return {
+      kind: "system",
+      lines: [
+        "3D_ENGINE >> Re-calibrating viewport...",
+        "ACTIVE_MODE: MATRIX (Volumetric GPU-instanced code rain emphasized).",
+      ],
+    };
+  }
+
+  if (cmd === "mode neural") {
+    setSceneMode("neural");
+    return {
+      kind: "system",
+      lines: [
+        "3D_ENGINE >> Illuminating synaptic graph...",
+        "ACTIVE_MODE: NEURAL (54-node 3D neural topology & data pulses emphasized).",
+      ],
+    };
+  }
+
+  return {
+    kind: "warn",
+    lines: [
+      `Unknown command: "${rawInput.trim()}"`,
+      `Type "help" to list supported client-side commands.`,
+    ],
+  };
+}
+
+function TerminalConsole({ compact = false }: { compact?: boolean }) {
+  const { sceneMode, setSceneMode } = useMatrixControl();
+  const [input, setInput] = useState("");
+  const [history, setHistory] = useState<string[]>([]);
+  const [historyIdx, setHistoryIdx] = useState(-1);
+  const [entries, setEntries] = useState<TerminalEntry[]>([
+    {
+      id: 1,
+      kind: "system",
+      lines: [
+        "ODO.SYS SENTIENT TERMINAL v2.6 — 100% CLIENT-SIDE DETERMINISTIC SHELL",
+        `CONNECTED NODE: ${PROFILE.identity.name.toUpperCase()} (${PROFILE.identity.headline})`,
+        'Type "help" for commands, or try "projects", "skills", "mode neural", or "mode matrix".',
+      ],
+    },
+  ]);
+
+  const scrollBoxRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const nextId = useRef(2);
+
+  useEffect(() => {
+    if (scrollBoxRef.current) {
+      scrollBoxRef.current.scrollTop = scrollBoxRef.current.scrollHeight;
+    }
+  }, [entries]);
+
+  const runCommand = (raw: string) => {
+    const trimmed = raw.trim();
+    if (!trimmed) return;
+
+    const result = evaluateCommand(trimmed, setSceneMode);
+    setHistory((prev) => [trimmed, ...prev.slice(0, 29)]);
+    setHistoryIdx(-1);
+
+    if (result.clear) {
+      setEntries([
+        {
+          id: nextId.current++,
+          kind: "system",
+          lines: ["Buffer cleared. Type 'help' for available commands."],
+        },
+      ]);
+      setInput("");
+      return;
+    }
+
+    setEntries((prev) => [
+      ...prev,
+      { id: nextId.current++, kind: "input", lines: [trimmed] },
+      { id: nextId.current++, kind: result.kind, lines: result.lines },
+    ]);
+    setInput("");
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    runCommand(input);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (history.length === 0) return;
+      const next = Math.min(historyIdx + 1, history.length - 1);
+      setHistoryIdx(next);
+      setInput(history[next]);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (historyIdx <= 0) {
+        setHistoryIdx(-1);
+        setInput("");
+      } else {
+        const next = historyIdx - 1;
+        setHistoryIdx(next);
+        setInput(history[next]);
+      }
+    }
+  };
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-[rgba(0,255,163,0.28)] bg-[rgba(4,9,13,0.9)] shadow-[0_0_50px_rgba(0,255,163,0.08)] backdrop-blur-xl">
+      {/* Terminal Chrome */}
+      <div className="flex items-center justify-between border-b border-[rgba(0,255,163,0.16)] bg-[rgba(7,13,18,0.9)] px-4 py-3 font-mono text-xs">
+        <div className="flex items-center gap-2 text-[#00FFA3]">
+          <TerminalIcon className="h-4 w-4" />
+          <span>okullo@sentient-matrix:~</span>
+        </div>
+        <div className="flex items-center gap-3 text-[11px] text-[#8FB4C2]">
+          <span>MODE: {sceneMode.toUpperCase()}</span>
+          <span className="h-2 w-2 rounded-full bg-[#00FFA3]" />
+        </div>
+      </div>
+
+      {/* Quick Command Chips */}
+      <div className="flex flex-wrap gap-1.5 border-b border-[rgba(0,255,163,0.1)] bg-[rgba(3,5,7,0.65)] px-4 py-2.5">
+        {QUICK_COMMANDS.map((cmd) => (
+          <button
+            key={cmd}
+            type="button"
+            onClick={() => {
+              runCommand(cmd);
+              inputRef.current?.focus();
+            }}
+            className="rounded border border-[rgba(0,255,163,0.18)] bg-[rgba(7,13,18,0.8)] px-2.5 py-1 font-mono text-[11px] text-[#9BE8F5] transition-colors hover:border-[#00FFA3] hover:text-[#00FFA3]"
+          >
+            {cmd}
+          </button>
+        ))}
+      </div>
+
+      {/* Output Scroll Area */}
+      <div
+        ref={scrollBoxRef}
+        onClick={() => inputRef.current?.focus()}
+        className={`overflow-y-auto px-4 py-4 font-mono text-xs leading-relaxed sm:text-[13px] ${
+          compact ? "h-72 sm:h-80" : "h-80 sm:h-96"
+        }`}
+      >
+        {entries.map((entry) => (
+          <div key={entry.id} className="mb-3">
+            {entry.kind === "input" ? (
+              <div className="flex items-center gap-2 text-[#E2F8FF]">
+                <span className="text-[#00FFA3]">$</span>
+                <span>{entry.lines[0]}</span>
+              </div>
+            ) : (
+              <div
+                className={
+                  entry.kind === "system"
+                    ? "text-[#00F0FF]"
+                    : entry.kind === "warn"
+                      ? "text-[#FFB020]"
+                      : "text-[#B6D4DF]"
+                }
+              >
+                {entry.lines.map((line, idx) => (
+                  <div key={idx} className="whitespace-pre-wrap break-words">
+                    {line}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Command Input */}
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center gap-2 border-t border-[rgba(0,255,163,0.16)] bg-[rgba(3,5,7,0.85)] px-4 py-3 font-mono text-xs sm:text-sm"
+      >
+        <span className="text-[#00FFA3]">$</span>
+        <input
+          ref={inputRef}
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Type a command (help, whoami, projects, mode neural)..."
+          aria-label="Sentient terminal command input"
+          autoComplete="off"
+          spellCheck={false}
+          className="w-full bg-transparent text-[#E2F8FF] placeholder-[#5B7A88] focus:outline-none"
+        />
+        <button
+          type="submit"
+          aria-label="Run command"
+          className="inline-flex items-center gap-1 rounded border border-[rgba(0,255,163,0.3)] bg-[rgba(0,255,163,0.1)] px-2.5 py-1 text-[11px] text-[#00FFA3] transition-colors hover:bg-[rgba(0,255,163,0.2)]"
+        >
+          <span>RUN</span>
+          <CornerDownLeft className="h-3 w-3" />
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export function TerminalSection() {
+  return (
+    <section id="terminal" className="relative px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-xs tracking-widest text-[#00FFA3]">
+              03 // NEURAL.TERMINAL
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#E2F8FF] sm:text-4xl">
+              Interactive Sentient CLI
+            </h2>
+          </div>
+          <p className="font-mono text-xs text-[#8FB4C2]">
+            SHORTCUT: CTRL+K / ⌘K · CLIENT-SIDE RUNTIME
+          </p>
+        </div>
+
+        <TerminalConsole />
+      </div>
+    </section>
+  );
+}
+
+export function TerminalModal() {
+  const { terminalOpen, closeTerminal } = useMatrixControl();
+
+  if (!terminalOpen) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Sentient Matrix interactive terminal"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(3,5,7,0.82)] p-4 backdrop-blur-sm"
+      onClick={closeTerminal}
+    >
+      <div
+        className="relative w-full max-w-3xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-2 flex items-center justify-between font-mono text-xs text-[#8FB4C2]">
+          <span>SENTIENT_TERMINAL // QUICK OVERLAY</span>
+          <button
+            type="button"
+            onClick={closeTerminal}
+            aria-label="Close terminal modal"
+            className="inline-flex items-center gap-1 rounded border border-[rgba(0,255,163,0.25)] bg-[rgba(7,13,18,0.85)] px-2.5 py-1 text-[#E2F8FF] hover:border-[#00FFA3] hover:text-[#00FFA3]"
+          >
+            <X className="h-3.5 w-3.5" />
+            <span>ESC</span>
+          </button>
+        </div>
+        <TerminalConsole compact />
+      </div>
+    </div>
+  );
+}

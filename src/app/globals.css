@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-void: #030507;
+  --panel-obsidian: rgba(7, 13, 18, 0.76);
+  --border-hud: rgba(0, 255, 163, 0.18);
+  --accent-emerald: #00ffa3;
+  --accent-cyan: #00f0ff;
+  --accent-amber: #ffb020;
+  --ink-ice: #e2f8ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--ink-ice);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--ink-ice);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(0, 255, 163, 0.28);
+  color: #e2f8ff;
+}
+
+.cyber-grid-fallback {
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 163, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 163, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
