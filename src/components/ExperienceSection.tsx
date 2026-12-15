@@ -4,6 +4,22 @@ import React from "react";
 import { Activity, Building2 } from "lucide-react";
 import { PROFILE } from "@/content/profile";
 
+function renderHighlightWithTodos(text: string) {
+  const parts = text.split(/(\[TODO:[^\]]+\])/g);
+  return parts.map((part, idx) =>
+    part.startsWith("[TODO:") ? (
+      <span
+        key={idx}
+        className="rounded border border-[rgba(253,230,138,0.4)] bg-[rgba(253,230,138,0.1)] px-1.5 py-0.5 font-mono text-xs text-[#FDE68A]"
+      >
+        {part}
+      </span>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    ),
+  );
+}
+
 export function ExperienceSection() {
   return (
     <section id="experience" className="relative px-4 py-24 sm:px-6">
@@ -62,18 +78,18 @@ export function ExperienceSection() {
                 <span className="text-[#CBD5E1]">{entry.location}</span>
               </p>
 
-              <p className="mt-3 max-w-2xl font-sans text-[15px] leading-[1.6] text-[#CBD5E1] sm:text-base">
-                {entry.summary}
+              <p className="mt-3 max-w-2xl font-sans text-[15px] font-medium leading-[1.6] text-[#E2E8F0]">
+                {entry.ownershipSummary}
               </p>
 
               <ul className="mt-4 space-y-2.5 border-t border-[rgba(56,189,248,0.16)] pt-4">
                 {entry.highlights.map((item, hIdx) => (
                   <li
                     key={hIdx}
-                    className="flex items-start gap-2.5 font-sans text-sm leading-[1.6] text-[#E2E8F0] sm:text-[15px]"
+                    className="flex items-start gap-2.5 font-sans text-[15px] leading-[1.6] text-[#CBD5E1]"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#38BDF8]" />
-                    <span>{item}</span>
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#38BDF8]" />
+                    <span>{renderHighlightWithTodos(item)}</span>
                   </li>
                 ))}
               </ul>

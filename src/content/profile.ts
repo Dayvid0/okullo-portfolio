@@ -69,6 +69,7 @@ export interface ExperienceEntry {
   organization: string;
   period: string;
   location: string;
+  ownershipSummary: string;
   summary: string;
   highlights: string[];
 }
@@ -370,13 +371,15 @@ export const PROFILE: ProfileData = {
       organization: "Tech Things Ltd",
       period: "2026 – Present",
       location: "Kampala, Uganda",
+      ownershipSummary:
+        "Owned client ERP implementation coordination, Odoo workflow troubleshooting, and financial systems automation initiatives.",
       summary:
-        "Supporting business clients through ERP implementation, technical coordination, and software-driven business processes.",
+        "Owned client ERP implementation coordination, Odoo workflow troubleshooting, and financial systems automation initiatives.",
       highlights: [
-        "Worked with Odoo ERP and core business management workflows across client environments",
-        "Supported client requirements gathering, technical coordination, and ERP troubleshooting",
-        "Contributed to financial systems automation initiatives and external API integrations",
-        "Bridged business operations and software engineering teams to resolve operational requirements",
+        "Configured and maintained Odoo ERP business management workflows across client deployments, improving operational consistency [TODO: X% faster processing / N clients supported].",
+        "Delivered technical requirements gathering and ERP troubleshooting across client teams, resolving workflow blockers [TODO: N issues resolved / X% reduction in turnaround time].",
+        "Automated financial systems workflows and external API integrations connecting accounting and ERP data, reducing manual entry [TODO: N hours saved per week].",
+        "Coordinated directly between client stakeholders and internal engineering teams to translate operational requirements into working technical solutions.",
       ],
     },
     {
@@ -386,11 +389,13 @@ export const PROFILE: ProfileData = {
       organization: "Tech Things Ltd",
       period: "9-Week Program · 2026",
       location: "Kampala, Uganda",
+      ownershipSummary:
+        "Owned hands-on Odoo functional setup, custom development exercises, and client system testing prior to transitioning into Account Management.",
       summary:
-        "Completed a nine-week functional and development internship before transitioning into the Account Manager role.",
+        "Owned hands-on Odoo functional setup, custom development exercises, and client system testing prior to transitioning into Account Management.",
       highlights: [
-        "Trained across Odoo functional workflows, technical configuration, and custom development tasks",
-        "Assisted senior engineers with client system setup, testing, and operational support",
+        "Configured Odoo functional modules and built custom development scripts during a 9-week technical track, earning transition into the Account Manager role.",
+        "Executed client system setup, QA testing, and operational troubleshooting alongside senior engineers [TODO: N modules/deployments tested].",
       ],
     },
   ],
