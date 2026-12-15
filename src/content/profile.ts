@@ -21,6 +21,11 @@ export interface ProfileIdentity {
   phone: string;
   summary: string;
   coreStackBadges: string[];
+  availability: {
+    enabled: boolean;
+    label: string;
+  };
+  cvUrl: string;
 }
 
 export interface EducationRecord {
@@ -98,6 +103,11 @@ export const PROFILE: ProfileData = {
     summary:
       "I build practical software products and intelligent systems that solve real-world problems. My work spans backend development, API integrations, database-driven applications, business process automation and product engineering. I'm particularly interested in building reliable systems that connect technology with real business needs.",
     coreStackBadges: ["Python", "TypeScript", "FastAPI", "SQL", "AI Integration"],
+    availability: {
+      enabled: true,
+      label: "Open to work / available for projects",
+    },
+    cvUrl: "/cv/okullo-david-cv.pdf", // [PLACEHOLDER: drop your CV PDF at public/cv/okullo-david-cv.pdf]
   },
 
   socials: [
