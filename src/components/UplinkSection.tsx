@@ -17,6 +17,7 @@ export function UplinkSection() {
   const { identity, socials } = PROFILE;
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [senderName, setSenderName] = useState("");
+  const [senderEmail, setSenderEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [composedStatus, setComposedStatus] = useState<string | null>(null);
@@ -37,6 +38,7 @@ export function UplinkSection() {
       `Portfolio Uplink from ${senderName.trim() || "Visitor"}`;
     const bodyLines = [
       senderName.trim() ? `From: ${senderName.trim()}` : null,
+      senderEmail.trim() ? `Reply-To: ${senderEmail.trim()}` : null,
       "",
       message.trim(),
     ]
@@ -61,7 +63,7 @@ export function UplinkSection() {
   const handleCopyPayload = async () => {
     const payload = [
       `To: ${identity.name} <${identity.email}>`,
-      `From: ${senderName.trim() || "[Your Name]"}`,
+      `From: ${senderName.trim() || "[Your Name]"}${senderEmail.trim() ? ` <${senderEmail.trim()}>` : ""}`,
       `Subject: ${subject.trim() || "Engineering Inquiry"}`,
       "",
       message.trim() || "[Message body]",
@@ -76,10 +78,10 @@ export function UplinkSection() {
         <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
-              05 // UPLINK
+              05 // ESTABLISH.UPLINK
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-              Establish Uplink
+              Contact &amp; Links
             </h2>
           </div>
           <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[#CBD5E1]">
@@ -195,11 +197,17 @@ export function UplinkSection() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="font-mono text-xs tracking-wider text-[#CBD5E1]">
-                  SENDER_ID
+                <span className="flex items-baseline justify-between gap-2">
+                  <span className="font-sans text-sm font-medium text-[#F8FAFC]">
+                    Name
+                  </span>
+                  <span className="font-mono text-xs tracking-wider text-[#A8B8CE]">
+                    SENDER.ID
+                  </span>
                 </span>
                 <input
                   type="text"
+                  name="name"
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="Your name or organization"
@@ -208,25 +216,56 @@ export function UplinkSection() {
               </label>
 
               <label className="block">
-                <span className="font-mono text-xs tracking-wider text-[#CBD5E1]">
-                  SUBJECT
+                <span className="flex items-baseline justify-between gap-2">
+                  <span className="font-sans text-sm font-medium text-[#F8FAFC]">
+                    Email
+                  </span>
+                  <span className="font-mono text-xs tracking-wider text-[#A8B8CE]">
+                    RETURN.ADDR
+                  </span>
                 </span>
                 <input
-                  type="text"
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                  placeholder="Role, collaboration, or project inquiry"
+                  type="email"
+                  name="email"
+                  value={senderEmail}
+                  onChange={(e) => setSenderEmail(e.target.value)}
+                  placeholder="you@example.com"
                   className="mt-1.5 w-full rounded-lg border border-[rgba(56,189,248,0.24)] bg-[rgba(4,6,14,0.85)] px-3.5 py-2.5 font-sans text-[15px] text-[#F8FAFC] placeholder-[#A8B8CE] focus:border-[#00E5FF] focus:outline-none"
                 />
               </label>
             </div>
 
             <label className="mt-4 block">
-              <span className="font-mono text-xs tracking-wider text-[#CBD5E1]">
-                MESSAGE_PAYLOAD
+              <span className="flex items-baseline justify-between gap-2">
+                <span className="font-sans text-sm font-medium text-[#F8FAFC]">
+                  Subject
+                </span>
+                <span className="font-mono text-xs tracking-wider text-[#A8B8CE]">
+                  PACKET.SUBJECT
+                </span>
+              </span>
+              <input
+                type="text"
+                name="subject"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                placeholder="Role, collaboration, or project inquiry"
+                className="mt-1.5 w-full rounded-lg border border-[rgba(56,189,248,0.24)] bg-[rgba(4,6,14,0.85)] px-3.5 py-2.5 font-sans text-[15px] text-[#F8FAFC] placeholder-[#A8B8CE] focus:border-[#00E5FF] focus:outline-none"
+              />
+            </label>
+
+            <label className="mt-4 block">
+              <span className="flex items-baseline justify-between gap-2">
+                <span className="font-sans text-sm font-medium text-[#F8FAFC]">
+                  Message
+                </span>
+                <span className="font-mono text-xs tracking-wider text-[#A8B8CE]">
+                  PAYLOAD
+                </span>
               </span>
               <textarea
                 rows={5}
+                name="message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={`Write your message to ${identity.name}...`}

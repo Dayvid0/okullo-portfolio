@@ -354,7 +354,7 @@ export function TerminalSection() {
               03 // NEURAL.TERMINAL
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-              Interactive Sentient CLI
+              Interactive Terminal
             </h2>
           </div>
           <p className="font-mono text-xs text-[#A8B8CE]">

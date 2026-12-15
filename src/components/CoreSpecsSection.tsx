@@ -15,7 +15,7 @@ export function CoreSpecsSection() {
               01 // CORE.SPECS
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-              Technical Capabilities &amp; Education
+              Skills &amp; Core Stack
             </h2>
           </div>
           <p className="font-mono text-xs text-[#A8B8CE]">

@@ -232,10 +232,10 @@ export function ProjectsSection() {
         <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs tracking-widest text-[#00E5FF]">
-              02 // INTERCONNECTED.SYSTEMS
+              02 // DEPLOYED.SYSTEMS
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-              Selected Engineering Architecture
+              Selected Projects
             </h2>
           </div>
 

@@ -14,7 +14,7 @@ export function ExperienceSection() {
               04 // EXEC.LOG
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-              Experience &amp; Career Progression
+              Work Experience
             </h2>
           </div>
           <p className="font-mono text-xs text-[#A8B8CE]">

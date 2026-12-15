@@ -6,11 +6,31 @@ import { PROFILE } from "@/content/profile";
 import { useMatrixControl } from "./MatrixControlContext";
 
 const NAV_ITEMS = [
-  { href: "#specs", label: "01.SPECS" },
-  { href: "#modules", label: "02.SYSTEMS" },
-  { href: "#terminal", label: "03.TERMINAL" },
-  { href: "#experience", label: "04.EXEC.LOG" },
-  { href: "#uplink", label: "05.UPLINK" },
+  { href: "#specs", label: "Skills", code: "01", title: "01 // CORE.SPECS" },
+  {
+    href: "#modules",
+    label: "Projects",
+    code: "02",
+    title: "02 // DEPLOYED.SYSTEMS",
+  },
+  {
+    href: "#terminal",
+    label: "Terminal",
+    code: "03",
+    title: "03 // NEURAL.TERMINAL",
+  },
+  {
+    href: "#experience",
+    label: "Experience",
+    code: "04",
+    title: "04 // EXEC.LOG",
+  },
+  {
+    href: "#uplink",
+    label: "Contact",
+    code: "05",
+    title: "05 // ESTABLISH.UPLINK",
+  },
 ];
 
 function GitHubIcon({ className }: { className?: string }) {
@@ -89,9 +109,13 @@ export function HudHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="font-mono text-xs tracking-wider text-[#CBD5E1] transition-colors hover:text-[#00E5FF]"
+              title={item.title}
+              className="group inline-flex items-baseline gap-1.5 font-sans text-sm font-medium text-[#E2E8F0] transition-colors hover:text-[#00E5FF]"
             >
-              {item.label}
+              <span className="font-mono text-xs text-[#A8B8CE] transition-colors group-hover:text-[#00E5FF]">
+                {item.code}
+              </span>
+              <span>{item.label}</span>
             </a>
           ))}
         </nav>
@@ -169,10 +193,14 @@ export function HudHeader() {
               <a
                 key={item.href}
                 href={item.href}
+                title={item.title}
                 onClick={() => setMobileOpen(false)}
-                className="font-mono text-xs tracking-wider text-[#CBD5E1] transition-colors hover:text-[#00E5FF]"
+                className="flex items-baseline gap-2 font-sans text-sm font-medium text-[#E2E8F0] transition-colors hover:text-[#00E5FF]"
               >
-                {item.label}
+                <span className="font-mono text-xs text-[#A8B8CE]">
+                  {item.code}
+                </span>
+                <span>{item.label}</span>
               </a>
             ))}
             <div className="mt-1 flex items-center gap-2 pt-2">
