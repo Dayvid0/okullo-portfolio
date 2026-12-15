@@ -142,7 +142,7 @@ export function CyborgPortrait() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(to top, rgba(4,6,14,0.88) 0%, rgba(4,6,14,0.12) 32%, transparent 65%), radial-gradient(ellipse at center, transparent 52%, rgba(4,6,14,0.68) 100%)",
+                "linear-gradient(to top, rgba(4,6,14,0.84) 0%, rgba(4,6,14,0.10) 26%, transparent 58%), radial-gradient(ellipse at center, transparent 58%, rgba(4,6,14,0.62) 100%)",
             }}
           />
 
@@ -151,112 +151,125 @@ export function CyborgPortrait() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 transition-opacity duration-300"
             style={{
-              opacity: activeScan ? 0.9 : 0.25,
-              background: `radial-gradient(240px circle at ${tilt.gx}% ${tilt.gy}%, rgba(0, 229, 255, 0.2), rgba(168, 85, 247, 0.08) 45%, transparent 70%)`,
+              opacity: activeScan ? 0.75 : 0.18,
+              background: `radial-gradient(240px circle at ${tilt.gx}% ${tilt.gy}%, rgba(0, 229, 255, 0.18), rgba(168, 85, 247, 0.08) 45%, transparent 70%)`,
             }}
           />
 
           {/* Animated Cybernetic Laser Scanline Sweep */}
           <div
             aria-hidden="true"
-            className="animate-scanline pointer-events-none absolute inset-x-0 top-0 z-20 h-14"
+            className="animate-scanline pointer-events-none absolute inset-x-0 top-0 z-20 h-12"
             style={{
               background:
-                "linear-gradient(to bottom, transparent, rgba(0, 229, 255, 0.26) 55%, rgba(168, 85, 247, 0.45) 92%, rgba(253, 230, 138, 0.95) 100%)",
-              borderBottom: "1.5px solid rgba(0, 229, 255, 0.9)",
-              boxShadow: "0 4px 20px rgba(0, 229, 255, 0.45)",
+                "linear-gradient(to bottom, transparent, rgba(0, 229, 255, 0.20) 55%, rgba(168, 85, 247, 0.36) 92%, rgba(253, 230, 138, 0.85) 100%)",
+              borderBottom: "1px solid rgba(0, 229, 255, 0.85)",
+              boxShadow: "0 4px 18px rgba(0, 229, 255, 0.38)",
             }}
           />
 
-          {/* Overlaid SVG Cybernetic Wireframe & Optic Reticle (Right / Robotic Hemisphere) */}
+          {/* Ultra-Clean Bionic Optic Reticle & On-Demand Holographic Telemetry Overlay */}
           <svg
             aria-hidden="true"
             viewBox="0 0 320 400"
-            className={`pointer-events-none absolute inset-0 z-20 h-full w-full transition-opacity duration-500 ${
-              activeScan ? "opacity-95" : "opacity-55"
-            }`}
+            className="pointer-events-none absolute inset-0 z-20 h-full w-full"
             fill="none"
           >
-            {/* Central neural split meridian */}
-            <line
-              x1="162"
-              y1="28"
-              x2="162"
-              y2="340"
-              stroke="rgba(0, 229, 255, 0.35)"
-              strokeWidth="1"
-              strokeDasharray="4 4"
-            />
-
-            {/* Wireframe circuit traces on the robotic side */}
-            <path
-              d="M162 118 L206 118 L224 136 L268 136"
-              stroke="#00E5FF"
-              strokeWidth="1.2"
-              strokeDasharray="6 6"
-              className="animate-data-flow"
-            />
-            <path
-              d="M162 178 L216 178 L234 196 L282 196"
-              stroke="#A855F7"
-              strokeWidth="1.2"
-              strokeDasharray="6 6"
-              className="animate-data-flow"
-            />
-            <path
-              d="M162 238 L200 238 L218 256 L262 256"
-              stroke="#3B82F6"
-              strokeWidth="1.1"
-              strokeDasharray="5 5"
-              className="animate-data-flow"
-            />
-
-            {/* Pulsing optic sensor reticle over right eye region */}
-            <g transform="translate(205, 148)">
+            {/* Always-on subtle spinning optic reticle aligned precisely to the cyan bionic iris (62.90%, 37.33%) */}
+            <g
+              transform="translate(201.3, 149.3)"
+              className={`transition-opacity duration-500 ${
+                activeScan ? "opacity-95" : "opacity-60"
+              }`}
+            >
               <circle
                 r="22"
-                stroke="rgba(0, 229, 255, 0.65)"
-                strokeWidth="1"
-                strokeDasharray="5 4"
+                stroke="rgba(0, 229, 255, 0.78)"
+                strokeWidth={activeScan ? "1.25" : "0.95"}
+                strokeDasharray="6 5"
                 className="animate-reticle-spin origin-center"
               />
-              <circle r="11" stroke="rgba(168, 85, 247, 0.8)" strokeWidth="1" />
-              <circle r="2.5" fill="#FDE68A" />
+              <circle
+                r="15"
+                stroke={
+                  activeScan
+                    ? "rgba(168, 85, 247, 0.85)"
+                    : "rgba(0, 229, 255, 0.35)"
+                }
+                strokeWidth="0.9"
+                strokeDasharray="2 4"
+              />
+              {/* Precision micro-crosshair ticks outside the iris so the glowing pupil stays 100% clear */}
+              <line x1="-28" y1="0" x2="-24" y2="0" stroke="rgba(0, 229, 255, 0.75)" strokeWidth="1" />
+              <line x1="24" y1="0" x2="28" y2="0" stroke="rgba(0, 229, 255, 0.75)" strokeWidth="1" />
+              <line x1="0" y1="-28" x2="0" y2="-24" stroke="rgba(0, 229, 255, 0.75)" strokeWidth="1" />
+              <line x1="0" y1="24" x2="0" y2="28" stroke="rgba(0, 229, 255, 0.75)" strokeWidth="1" />
             </g>
 
-            {/* Synaptic perimeter nodes */}
-            <circle cx="268" cy="136" r="3" fill="#00E5FF" />
-            <circle cx="282" cy="196" r="3" fill="#A855F7" />
-            <circle cx="262" cy="256" r="3" fill="#3B82F6" />
+            {/* Extra holographic telemetry lines revealed only on hover or [ NEURAL SCAN ] */}
+            <g
+              className={`transition-opacity duration-500 ${
+                activeScan ? "opacity-90" : "opacity-0"
+              }`}
+            >
+              {/* Subtle midline reference */}
+              <line
+                x1="160"
+                y1="26"
+                x2="160"
+                y2="338"
+                stroke="rgba(0, 229, 255, 0.32)"
+                strokeWidth="0.9"
+                strokeDasharray="3 5"
+              />
 
-            {/* Live data-stream telemetry ticks along right edge */}
-            <text
-              x="232"
-              y="92"
-              fill="rgba(0, 229, 255, 0.85)"
-              fontSize="8"
-              fontFamily="monospace"
-            >
-              BIO // 50.0%
-            </text>
-            <text
-              x="232"
-              y="105"
-              fill="rgba(168, 85, 247, 0.9)"
-              fontSize="8"
-              fontFamily="monospace"
-            >
-              SYN // 50.0%
-            </text>
-            <text
-              x="236"
-              y="282"
-              fill="rgba(241, 245, 249, 0.72)"
-              fontSize="7.5"
-              fontFamily="monospace"
-            >
-              {activeScan ? "NEURAL.LOCK: ON" : "SCAN.IDLE"}
-            </text>
+              {/* Clean perimeter telemetry leader lines (kept outside the face) */}
+              <path
+                d="M225 149 L258 124 L296 124"
+                stroke="#00E5FF"
+                strokeWidth="1.1"
+                strokeDasharray="5 5"
+                className="animate-data-flow"
+              />
+              <path
+                d="M242 224 L266 240 L296 240"
+                stroke="#A855F7"
+                strokeWidth="1.1"
+                strokeDasharray="5 5"
+                className="animate-data-flow"
+              />
+              <circle cx="296" cy="124" r="2.5" fill="#00E5FF" />
+              <circle cx="296" cy="240" r="2.5" fill="#A855F7" />
+
+              {/* Compact edge telemetry readouts */}
+              <text
+                x="236"
+                y="115"
+                fill="rgba(0, 229, 255, 0.9)"
+                fontSize="7.5"
+                fontFamily="monospace"
+              >
+                OPTIC.LOCK
+              </text>
+              <text
+                x="238"
+                y="254"
+                fill="rgba(168, 85, 247, 0.9)"
+                fontSize="7.5"
+                fontFamily="monospace"
+              >
+                SYN // 50.0%
+              </text>
+              <text
+                x="24"
+                y="254"
+                fill="rgba(241, 245, 249, 0.78)"
+                fontSize="7.5"
+                fontFamily="monospace"
+              >
+                BIO // 50.0%
+              </text>
+            </g>
           </svg>
 
           {/* Bottom Overlaid Identity Telemetry Bar */}
