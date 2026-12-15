@@ -18,7 +18,8 @@ export interface ProfileIdentity {
   headline: string;
   location: string;
   email: string;
-  phone: string;
+  phoneNote: string;
+  formspreeEndpoint: string;
   summary: string;
   coreStackBadges: string[];
   availability: {
@@ -102,7 +103,9 @@ export const PROFILE: ProfileData = {
       "Software Developer | Backend Engineering | AI & Systems Integration",
     location: "Kampala, Uganda",
     email: "dvdokullo@gmail.com",
-    phone: "+256 743 430 752",
+    phoneNote: "Phone available on request",
+    // [TODO: replace YOUR_FORMSPREE_ID with your real Formspree form ID from https://formspree.io]
+    formspreeEndpoint: "https://formspree.io/f/YOUR_FORMSPREE_ID",
     summary:
       "I build practical software products and intelligent systems that solve real-world problems. My work spans backend development, API integrations, database-driven applications, business process automation and product engineering. I'm particularly interested in building reliable systems that connect technology with real business needs.",
     coreStackBadges: ["Python", "TypeScript", "FastAPI", "SQL", "AI Integration"],

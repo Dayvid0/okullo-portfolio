@@ -49,7 +49,7 @@ function evaluateCommand(
         "  experience    — Work history & progression at Tech Things Ltd",
         "  education     — Academic credentials",
         "  socials       — Verified GitHub, LinkedIn & X profiles",
-        "  contact       — Direct email & phone uplink",
+        "  contact       — Direct email, availability & social links",
         "  mode nebula   — Shift 3D WebGL field to Iridescent Wireframe Nebula",
         "  mode neural   — Shift 3D WebGL field to Interconnected Neural Graph",
         "  clear         — Clear terminal buffer",
@@ -130,7 +130,7 @@ function evaluateCommand(
       kind: "output",
       lines: [
         `EMAIL    : ${identity.email}`,
-        `PHONE    : ${identity.phone}`,
+        `VOICE    : ${identity.phoneNote}`,
         `LOCATION : ${identity.location}`,
         ...PROFILE.socials.map(
           (s) => `${s.label.toUpperCase().padEnd(9, " ")}: ${s.href}`,
