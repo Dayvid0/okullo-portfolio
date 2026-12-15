@@ -309,21 +309,21 @@ export function CyborgPortrait() {
         </div>
 
         {/* Interactive Footer Control Strip */}
-        <div className="mt-1 flex items-center justify-between gap-2 px-5 py-3.5 font-mono text-xs text-[#CBD5E1]">
-          <span className="inline-flex items-center gap-1.5">
-            <Cpu className="h-3.5 w-3.5 text-[#60A5FA]" />
+        <div className="mt-1 flex items-center justify-between gap-2 px-4 py-3 font-mono text-xs text-[#CBD5E1]">
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <Cpu className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
             <span>SENTIENT // v2.6</span>
           </span>
           <button
             type="button"
             onClick={() => setScanBoost((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 transition-all ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded border px-2.5 py-1 transition-all ${
               scanBoost
                 ? "border-[#C084FC] bg-[rgba(168,85,247,0.24)] text-[#F8FAFC]"
                 : "border-[rgba(56,189,248,0.3)] bg-[rgba(59,130,246,0.12)] text-[#00E5FF] hover:border-[#00E5FF]"
             }`}
           >
-            <ScanEye className="h-3.5 w-3.5" />
+            <ScanEye className="h-3.5 w-3.5 shrink-0" />
             <span>{scanBoost ? "[ SCAN: ON ]" : "[ NEURAL SCAN ]"}</span>
           </button>
         </div>

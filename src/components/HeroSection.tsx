@@ -174,14 +174,14 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Concrete Scannable Facts Strip (2x2 on mobile, wrap row on sm+) */}
-            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
+            {/* Concrete Scannable Facts Strip */}
+            <div className="mt-5 flex flex-wrap gap-2">
               {HERO_FACTS.map((fact) => {
                 const Icon = fact.icon;
                 return (
                   <div
                     key={fact.id}
-                    className="inline-flex min-w-0 items-center gap-2 rounded-xl border border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.76)] px-3 py-2 font-sans text-xs font-medium text-[#F8FAFC] backdrop-blur-md sm:rounded-full sm:px-3.5 sm:py-1.5 sm:text-[13px]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[rgba(56,189,248,0.22)] bg-[rgba(10,15,32,0.76)] px-3 py-1.5 font-sans text-xs font-medium text-[#F8FAFC] backdrop-blur-md sm:px-3.5 sm:text-[13px]"
                   >
                     <span
                       aria-hidden="true"
@@ -192,7 +192,7 @@ export function HeroSection() {
                       }}
                     />
                     <Icon className="h-3.5 w-3.5 shrink-0 text-[#CBD5E1]" />
-                    <span className="truncate">{fact.label}</span>
+                    <span>{fact.label}</span>
                   </div>
                 );
               })}
