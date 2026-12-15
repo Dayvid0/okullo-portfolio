@@ -84,9 +84,13 @@ function evaluateCommand(
   if (cmd === "skills") {
     return {
       kind: "output",
-      lines: PROFILE.skillCategories.map(
-        (cat) => `${cat.code} ${cat.label}: ${cat.items.join(", ")}`,
-      ),
+      lines: [
+        `CORE STRENGTHS: ${PROFILE.coreStrengths.join(", ")}`,
+        "",
+        ...PROFILE.skillCategories.map(
+          (cat) => `${cat.code} ${cat.label}: ${cat.items.join(", ")}`,
+        ),
+      ],
     };
   }
 

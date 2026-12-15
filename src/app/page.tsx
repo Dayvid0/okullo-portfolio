@@ -4,6 +4,7 @@ import { HudHeader } from "@/components/HudHeader";
 import { HeroSection } from "@/components/HeroSection";
 import { CoreSpecsSection } from "@/components/CoreSpecsSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { EducationStrip } from "@/components/EducationStrip";
 import {
   TerminalModal,
   TerminalSection,
@@ -20,6 +21,7 @@ export default function HomePage() {
         <HeroSection />
         <CoreSpecsSection />
         <ProjectsSection />
+        <EducationStrip />
         <TerminalSection />
         <ExperienceSection />
         <UplinkSection />

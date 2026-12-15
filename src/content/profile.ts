@@ -84,6 +84,7 @@ export interface SocialLink {
 export interface ProfileData {
   identity: ProfileIdentity;
   education: EducationRecord[];
+  coreStrengths: string[];
   skillCategories: SkillCategory[];
   projects: ProjectModule[];
   experience: ExperienceEntry[];
@@ -141,6 +142,17 @@ export const PROFILE: ProfileData = {
       location: "Kampala, Uganda",
       graduationYear: "2026",
     },
+  ],
+
+  coreStrengths: [
+    "Python",
+    "FastAPI",
+    "TypeScript",
+    "SQL",
+    "Odoo/ERP integration",
+    "LLM integration",
+    "REST APIs",
+    "PostgreSQL",
   ],
 
   skillCategories: [
